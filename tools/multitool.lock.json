@@ -4,29 +4,29 @@
     "binaries": [
       {
         "kind": "file",
-        "url": "https://github.com/docker/buildx/releases/download/v0.22.0/buildx-v0.22.0.linux-arm64",
-        "sha256": "6e9e455b5ec1c7ac708f2640a86c5cecce38c72e48acff6cb219dfdfa2dda781",
+        "url": "https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-arm64",
+        "sha256": "05c88e0f9152825e609a1cdb391faf14d5f94d23d071eaecb87bae69d98da8b8",
         "os": "linux",
         "cpu": "arm64"
       },
       {
         "kind": "file",
-        "url": "https://github.com/docker/buildx/releases/download/v0.22.0/buildx-v0.22.0.linux-amd64",
-        "sha256": "805195386fba0cea5a1487cf0d47da82a145ea0a792bd3fb477583e2dbcdcc2f",
+        "url": "https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-amd64",
+        "sha256": "903090816da68f8bc1a2ff5346dd163a5adacfce4548d003c75df42cd47a9bf4",
         "os": "linux",
         "cpu": "x86_64"
       },
       {
         "kind": "file",
-        "url": "https://github.com/docker/buildx/releases/download/v0.22.0/buildx-v0.22.0.darwin-arm64",
-        "sha256": "5898c338abb1f673107bc087997dc3cb63b4ea66d304ce4223472f57bd8d616e",
+        "url": "https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.darwin-arm64",
+        "sha256": "7a7f10602f0826d36b046e8db012b4cbfaa4ba56f9d2a5d374fe5bb7ae864fc4",
         "os": "macos",
         "cpu": "arm64"
       },
       {
         "kind": "file",
-        "url": "https://github.com/docker/buildx/releases/download/v0.22.0/buildx-v0.22.0.darwin-amd64",
-        "sha256": "5221ad6b8acd2283f8fbbeebc79ae4b657e83519ca1c1e4cfbb9405230b3d933",
+        "url": "https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.darwin-amd64",
+        "sha256": "52f6c18ba57d1d103aaaecd9c38087af124909c83aa8aa66fd6f130fc6c0619d",
         "os": "macos",
         "cpu": "x86_64"
       }
@@ -36,7 +36,7 @@
     "binaries": [
       {
         "kind": "archive",
-        "url": "https://download.docker.com/linux/static/stable/aarch64/docker-28.0.4.tgz",
+        "url": "https://download.docker.com/linux/static/stable/aarch64/docker-29.10.2.tgz",
         "file": "docker/docker",
         "sha256": "d3291093e8ed576ed9e237b24dc4556a9ed21ff25d4c26578df612cb6fe0480f",
         "os": "linux",
@@ -44,7 +44,7 @@
       },
       {
         "kind": "archive",
-        "url": "https://download.docker.com/linux/static/stable/x86_64/docker-28.0.4.tgz",
+        "url": "https://download.docker.com/linux/static/stable/x86_64/docker-29.10.2.tgz",
         "file": "docker/docker",
         "sha256": "6b130fa5fb13516620d5ece0b63f63a495cede428bb2f9e24449022e9d72e0cb",
         "os": "linux",
@@ -52,7 +52,7 @@
       },
       {
         "kind": "archive",
-        "url": "https://download.docker.com/mac/static/stable/aarch64/docker-28.0.4.tgz",
+        "url": "https://download.docker.com/mac/static/stable/aarch64/docker-29.10.2.tgz",
         "file": "docker/docker",
         "sha256": "ce8cb345dbab05859b675c1cdf34e5b98169796f1da134de0ea62fcd424a5101",
         "os": "macos",
@@ -60,7 +60,7 @@
       },
       {
         "kind": "archive",
-        "url": "https://download.docker.com/mac/static/stable/x86_64/docker-28.0.4.tgz",
+        "url": "https://download.docker.com/mac/static/stable/x86_64/docker-29.10.2.tgz",
         "file": "docker/docker",
         "sha256": "ec575e4c5e58aec5fade31cf2c0ce618783db87c28516d175114f0ac9cf459c1",
         "os": "macos",
