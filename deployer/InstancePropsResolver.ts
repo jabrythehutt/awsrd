@@ -122,7 +122,7 @@ export class InstancePropsResolver {
 
   toDefaultMachineImage(instanceType: InstanceType): MachineImage {
     return MachineImage.fromSsmParameter(
-      `/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-6.1-${instanceType.architecture}`,
+      `/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-${instanceType.architecture}`,
       {
         os: OperatingSystemType.LINUX,
       },
