@@ -50,19 +50,17 @@ node_dev = use_extension(
 )
 use_repo(node_dev, "nodejs_toolchains")
 
-bazel_dep(name = "rules_python", version = "1.9.0")
-bazel_dep(name = "rules_py", version = "2.0.0-rc1")
+bazel_dep(name = "rules_python", version = "2.5.2")
 
-interpreters = use_extension(
-    "@rules_py//py:extensions.bzl",
-    "python_interpreters",
+python = use_extension(
+    "@rules_python//python/extensions:python.bzl",
+    "python",
 )
-interpreters.toolchain(
+python.toolchain(
+    is_default = True,
     python_version = "3.14",
 )
-use_repo(interpreters, "python_interpreters")
-
-register_toolchains("@python_interpreters//:all")
+use_repo(python, "python_3_14")
 
 bazel_dep(name = "buildifier_prebuilt", version = "10.3.0.2", dev_dependency = True)
 
