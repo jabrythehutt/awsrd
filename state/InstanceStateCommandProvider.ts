@@ -5,8 +5,7 @@ import { InstanceStarter, InstanceStore, toInstanceLabel } from "../ec2";
 
 export class InstanceStateCommandProvider<
   T extends CommandSuffix.Start | CommandSuffix.Stop,
-> implements CommandProvider<string>
-{
+> implements CommandProvider<string> {
   constructor(
     private commandSuffix: T,
     private instanceStore: InstanceStore,

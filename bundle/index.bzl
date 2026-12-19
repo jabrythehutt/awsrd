@@ -24,5 +24,5 @@ def cjs_bundle(name, external_libs = [], format = "cjs", output = None, minify =
         sourcemap = sourcemap,
         sources_content = sources_content,
         target = target,
-        **kwargs
+        **kwargs,
     )

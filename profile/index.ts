@@ -1,3 +1,3 @@
-export * from "./ProfileCommandProvider";
-export * from "./ProfileStore";
-export * from "./listProfiles";
+export * from "./ProfileCommandProvider"
+export * from "./ProfileStore"
+export * from "./listProfiles"

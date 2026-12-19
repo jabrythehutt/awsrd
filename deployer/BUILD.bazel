@@ -46,6 +46,6 @@ genrule(
         "stop_handler",
     ],
     outs = ["stopper_bundle.zip"],
-    tools = ["@bazel_tools//tools/zip:zipper"],
     cmd = "$(location @bazel_tools//tools/zip:zipper) cC $@ $(SRCS)",
+    tools = ["@bazel_tools//tools/zip:zipper"],
 )

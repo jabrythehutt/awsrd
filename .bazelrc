@@ -51,3 +51,6 @@ build --nolegacy_external_runfiles
 
 build:lint --aspects=//tools/lint:linters.bzl%shellcheck
 build:lint --output_groups=rules_lint_human
+
+common --@rules_py//py:python_version=3.14
+common --@rules_python//python/config_settings:bootstrap_impl=script
