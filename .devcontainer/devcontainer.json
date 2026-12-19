@@ -26,7 +26,7 @@
   // "forwardPorts": [],
 
   // Use 'postCreateCommand' to run commands after the container is created.
-  "postCreateCommand": "curl -fsSL https://install.aspect.build | bash && aspect setup tools-bazel-wrapper",
+  "postCreateCommand": "curl -fsSL https://install.aspect.build | bash && aspect setup tools-bazel-wrapper --yes",
   "postStartCommand": ""
   // Configure tool-specific properties.
   // "customizations": {},

@@ -77,10 +77,40 @@ use_repo(multitool, "multitool")
 
 http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 
-http_archive(
-    name = "session_manager_repo",
-    build_file = "@//:BUILD_SESSION_MANAGER.bazel",
-    integrity = "sha256-V5W4A6xgqwWEWbN2bGMAzJWYDB9VNeGlSmYUZBhhHDk=",
-    strip_prefix = "session-manager-plugin-b2b0bcd769d1c0693f77047360748ed45b09a72b",
-    url = "https://github.com/aws/session-manager-plugin/archive/b2b0bcd769d1c0693f77047360748ed45b09a72b.tar.gz",
+
+bazel_dep(name = "rules_shell", version = "0.10.0")
+
+ssm_plugin = use_repo_rule(
+    "//tools/ssm:repositories.bzl",
+    "session_manager_plugin_repository",
+)
+
+SSM_VERSION = "1.2.936.0"
+
+ssm_plugin(
+    name = "ssm_linux_amd64",
+    version = SSM_VERSION,
+    platform = "linux_amd64",
+    sha256 = "f042771a760edf8397c05bcd163179b60016ef2c374cab8df3d9da91e5da6200",
+)
+
+ssm_plugin(
+    name = "ssm_linux_arm64",
+    version = SSM_VERSION,
+    platform = "linux_arm64",
+    sha256 = "487b4480f4f15855f2fe92c83688e727adabd8eba13b89b7e919318cb3c6ca35",
+)
+
+ssm_plugin(
+    name = "ssm_darwin_amd64",
+    version = SSM_VERSION,
+    platform = "darwin_amd64",
+    sha256 = "ab5d396fd7c4f8328745b1d61e94314406f14458d6465080ef5f7d92e3e74410",
+)
+
+ssm_plugin(
+    name = "ssm_darwin_arm64",
+    version = SSM_VERSION,
+    platform = "darwin_arm64",
+    sha256 = "cac947db1a29bff24a1f8a6c9e7de2b107b56c603499f7f0b33ef6d6fcd9a1e0",
 )
