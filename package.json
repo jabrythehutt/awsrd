@@ -26,7 +26,8 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@aws-cdk/toolkit-lib": "0.1.7"
+    "@aws-cdk/toolkit-lib": "1.48.1",
+    "@aws/cloudformation-validate": "1.18.0"
   },
   "devDependencies": {
     "@aws-sdk/client-ec2": "3.1194.0",

@@ -1,4 +1,5 @@
 import {
+  BaseCredentials,
   BootstrapEnvironments,
   ICloudAssemblySource,
   IoMessage,
@@ -47,17 +48,17 @@ export class Deployer {
         },
       },
       sdkConfig: {
-        profile,
+        baseCredentials: BaseCredentials.awsCliCompatible({ profile })
       },
     });
     const cx = await cdk.fromAssemblyBuilder(() => this.toAssemply(request));
     return [cdk, cx];
   }
 
-  async executeOperation(
+  async executeOperation<T>(
     request: StackRequest,
     subscriber: Subscriber<IoMessage<unknown>>,
-    operation: (cdk: Toolkit, cx: ICloudAssemblySource) => Promise<void>,
+    operation: (cdk: Toolkit, cx: ICloudAssemblySource) => Promise<T>,
   ): Promise<void> {
     try {
       const [cdk, cx] = await this.toAssemblySource(request, subscriber);

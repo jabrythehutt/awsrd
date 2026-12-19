@@ -68,6 +68,7 @@ cjs_bundle(
     external_libs = [
         "vscode",
         "@aws-cdk/toolkit-lib",
+        "@aws/cloudformation-validate"
     ],
     output = "extension.cjs",
     deps = [
