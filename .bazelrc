@@ -48,3 +48,6 @@ build --experimental_reuse_sandbox_directories
 # author.
 # Docs: https://bazel.build/reference/command-line-reference#flag--legacy_external_runfiles
 build --nolegacy_external_runfiles
+
+build:lint --aspects=//tools/lint:linters.bzl%shellcheck
+build:lint --output_groups=rules_lint_human

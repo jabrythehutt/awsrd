@@ -1,4 +1,3 @@
-load("@rules_pkg//:pkg.bzl", "pkg_zip")
 load("//:ts_project.bzl", "ts_project")
 load("//bundle:index.bzl", "cjs_bundle")
 
@@ -41,9 +40,12 @@ cjs_bundle(
     ],
 )
 
-pkg_zip(
+genrule(
     name = "stopper_bundle",
     srcs = [
         "stop_handler",
     ],
+    outs = ["stopper_bundle.zip"],
+    tools = ["@bazel_tools//tools/zip:zipper"],
+    cmd = "$(location @bazel_tools//tools/zip:zipper) cC $@ $(SRCS)",
 )

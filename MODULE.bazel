@@ -23,7 +23,6 @@ use_repo(npm, "npm")
 pnpm = use_extension("@aspect_rules_js//npm:extensions.bzl", "pnpm", dev_dependency = True)
 use_repo(pnpm, "pnpm")
 
-bazel_dep(name = "rules_pkg", version = "1.3.0")
 bazel_dep(name = "aspect_rules_ts", version = "3.10.1")
 
 typescript = use_extension("@aspect_rules_ts//ts:extensions.bzl", "typescript", dev_dependency = True)

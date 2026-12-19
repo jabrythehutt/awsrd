@@ -3,10 +3,12 @@
 {
   "name": "Node.js & TypeScript",
   // Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
-  "image": "mcr.microsoft.com/devcontainers/typescript-node:22-bookworm",
+  "image": "mcr.microsoft.com/devcontainers/base:trixie",
   "features": {
-    "ghcr.io/devcontainers/features/aws-cli:1": {},
-    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {},
+    "ghcr.io/devcontainers/features/aws-cli:1.2.0": {},
+    "ghcr.io/devcontainers/features/docker-in-docker:4": {
+      "moby": false
+    },
     "ghcr.io/balazs23/devcontainers-features/bazel:1": {}
   },
   "customizations": {
@@ -24,8 +26,8 @@
   // "forwardPorts": [],
 
   // Use 'postCreateCommand' to run commands after the container is created.
-  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y pre-commit && npm install -g @bazel/buildifier @bazel/ibazel",
-  "postStartCommand": "pre-commit install"
+  "postCreateCommand": "curl -fsSL https://install.aspect.build | bash && aspect setup tools-bazel-wrapper",
+  "postStartCommand": ""
   // Configure tool-specific properties.
   // "customizations": {},
 
