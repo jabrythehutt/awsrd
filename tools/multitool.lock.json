@@ -38,7 +38,7 @@
         "kind": "archive",
         "url": "https://download.docker.com/linux/static/stable/aarch64/docker-29.10.2.tgz",
         "file": "docker/docker",
-        "sha256": "d3291093e8ed576ed9e237b24dc4556a9ed21ff25d4c26578df612cb6fe0480f",
+        "sha256": "99b00c61e432feedd1c723fb95c9d8b639e7d46948d527346764f467611d205f",
         "os": "linux",
         "cpu": "arm64"
       },
@@ -46,7 +46,7 @@
         "kind": "archive",
         "url": "https://download.docker.com/linux/static/stable/x86_64/docker-29.10.2.tgz",
         "file": "docker/docker",
-        "sha256": "6b130fa5fb13516620d5ece0b63f63a495cede428bb2f9e24449022e9d72e0cb",
+        "sha256": "6813af07af22b513006ef8c5a06ce9de8e19342274fdd300999ebd11ef5501d9",
         "os": "linux",
         "cpu": "x86_64"
       },
@@ -54,7 +54,7 @@
         "kind": "archive",
         "url": "https://download.docker.com/mac/static/stable/aarch64/docker-29.10.2.tgz",
         "file": "docker/docker",
-        "sha256": "ce8cb345dbab05859b675c1cdf34e5b98169796f1da134de0ea62fcd424a5101",
+        "sha256": "d014808f55a299eb8f61c8c13c47fc673bf8092a92ff87c48b33dc975fe895f6",
         "os": "macos",
         "cpu": "arm64"
       },
@@ -62,7 +62,7 @@
         "kind": "archive",
         "url": "https://download.docker.com/mac/static/stable/x86_64/docker-29.10.2.tgz",
         "file": "docker/docker",
-        "sha256": "ec575e4c5e58aec5fade31cf2c0ce618783db87c28516d175114f0ac9cf459c1",
+        "sha256": "9c6e016313cca6e838e902a8506e3da2aed0ebcbe0f1d40ca483e65e5523a14d",
         "os": "macos",
         "cpu": "x86_64"
       }
