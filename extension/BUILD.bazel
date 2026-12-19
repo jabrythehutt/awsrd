@@ -56,12 +56,12 @@ cjs_bundle(
     srcs = [
         "//:package",
         "//deployer:stopper_bundle",
-        "//session-manager:bin",
+        "//tools/ssm:session-manager-plugin",
         "//ssm-proxy:script",
     ],
     define = {
         "process.env.PROXY_SCRIPT_PATH": '"$(rootpath //ssm-proxy:script)"',
-        "process.env.SESSION_MANAGER_PATH": '"$(rootpath //session-manager:bin)"',
+        "process.env.SESSION_MANAGER_PATH": '"$(rootpath //tools/ssm:session-manager-plugin)"',
         "process.env.STOPPER_BUNDLE_PATH": '"$(rootpath //deployer:stopper_bundle)"',
     },
     entry_point = "extension.js",
@@ -84,13 +84,16 @@ copy_to_directory(
         "//:package",
         "//deployer:stopper_bundle",
         "//media",
-        "//session-manager:bin",
+        "//tools/ssm:session-manager-plugin",
         "//ssm-proxy:script",
     ],
     exclude_srcs_packages = [],
     include_srcs_packages = [
         "**",
     ],
+    include_external_repositories = [
+        "**"
+    ]
 )
 
 package_file = "package.vsix"
