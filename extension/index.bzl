@@ -19,18 +19,3 @@ def to_package_args_choice(base_args):
 
     return choices
 
-def to_install_commands(output_path):
-    choices = {}
-    for arch in archs.keys():
-        for os in oss.keys():
-            config_name = "//:" + to_config_name(oss[os], archs[arch])
-            choices[config_name] = [
-                "install",
-                "--production",
-                "--config.node-linker=hoisted",
-                "--config.package-import-method=clone-or-copy",
-                "--config.platform=" + os,
-                "--config.architecture=" + arch,
-                "--modules-dir=" + output_path,
-            ]
-    return choices

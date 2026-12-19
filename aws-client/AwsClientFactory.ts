@@ -1,7 +1,9 @@
 import { Observable, combineLatest, map } from "rxjs";
-import { AwsCredentialIdentityProvider } from "@aws-sdk/types";
-import { Client } from "@smithy/smithy-client";
+import type { AwsCredentialIdentityProvider } from "@aws-sdk/types";
 import { toPromise } from "../rxjs";
+import { AwsClientConstructor } from "./AwsClientConstructor";
+
+
 
 export class AwsClientFactory {
   constructor(
@@ -9,14 +11,13 @@ export class AwsClientFactory {
     private region$: Observable<string | undefined>,
   ) {}
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  createAwsClient<T extends Client<any, any, any, any>>(
-    clientConstructor: new (arg: {
-      credentials: AwsCredentialIdentityProvider;
-      region: string | undefined;
-    }) => T,
+  createAwsClient<T>(
+    clientConstructor: AwsClientConstructor<T>,
   ): Observable<T> {
-    return combineLatest([this.credentialStore, this.region$]).pipe(
+    return combineLatest([
+      this.credentialStore,
+      this.region$,
+    ]).pipe(
       map(
         ([credentials, region]) =>
           new clientConstructor({ credentials, region }),
@@ -24,11 +25,8 @@ export class AwsClientFactory {
     );
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  createAwsClientPromise<T extends Client<any, any, any, any>>(
-    clientConstructor: new (arg: {
-      credentials: AwsCredentialIdentityProvider;
-    }) => T,
+  createAwsClientPromise<T>(
+    clientConstructor: AwsClientConstructor<T>,
   ): Promise<T> {
     return toPromise(this.createAwsClient(clientConstructor));
   }

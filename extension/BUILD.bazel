@@ -3,7 +3,8 @@ load("@bazel_lib//lib:copy_to_directory.bzl", "copy_to_directory")
 load("@npm//:@vscode/vsce/package_json.bzl", "bin")
 load("//:ts_project.bzl", "ts_project")
 load("//bundle:index.bzl", "cjs_bundle")
-load("index.bzl", "to_install_commands", "to_package_args_choice")
+load("index.bzl", "to_package_args_choice")
+load("@aspect_rules_js//js:defs.bzl", "js_info_files")
 
 package(default_visibility = ["//visibility:public"])
 
@@ -36,20 +37,6 @@ ts_project(
     ],
 )
 
-# Install node modules for use on external system based on: https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/aws-lambda-nodejs/lib/package-manager.ts
-js_run_binary(
-    name = "node_modules",
-    srcs = [
-        "//:package",
-        "//:patches",
-        "//:pnpm_lock",
-    ],
-    args = select(to_install_commands(package_name() + "/node_modules")),
-    out_dirs = [
-        "node_modules",
-    ],
-    tool = "@pnpm",
-)
 
 cjs_bundle(
     name = "extension_bundle",
@@ -76,6 +63,15 @@ cjs_bundle(
     ],
 )
 
+
+js_info_files(
+    name = "node_modules",
+    srcs = [
+        "//:node_modules/@aws-cdk/toolkit-lib",
+        "//:node_modules/@aws/cloudformation-validate"
+    ]
+)
+
 copy_to_directory(
     name = "dist",
     srcs = [
@@ -89,6 +85,10 @@ copy_to_directory(
         "//ssm-proxy:script",
     ],
     exclude_srcs_packages = [],
+    allow_overwrites = True,
+    replace_prefixes = {
+        "node_modules/.aspect_rules_js/*": "",
+    },
     include_srcs_packages = [
         "**",
     ],

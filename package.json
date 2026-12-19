@@ -30,13 +30,13 @@
     "@aws/cloudformation-validate": "1.18.0"
   },
   "devDependencies": {
+    "@aws-sdk/types": "3.975.2",
     "@aws-sdk/client-ec2": "3.1194.0",
     "@aws-sdk/client-ssm": "3.1194.0",
-    "@aws-sdk/types": "3.975.2",
-    "@smithy/smithy-client": "4.15.2",
+    "@aws-sdk/client-cloudformation": "3.1194.0",
     "@aws-sdk/client-sts": "3.1194.0",
-    "@aws-sdk/region-config-resolver": "3.972.69",
     "@aws-sdk/client-ec2-instance-connect": "3.1194.0",
+    "@aws-sdk/xml-builder": "3.972.45",
     "@aws-sdk/credential-providers": "3.1194.0",
     "@smithy/shared-ini-file-loader": "4.7.2",
     "aws-cdk-lib": "2.279.0",

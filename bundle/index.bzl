@@ -1,5 +1,6 @@
 load("@aspect_rules_esbuild//esbuild:defs.bzl", "esbuild")
 
+
 def to_module_name(lib, prefix = "//:node_modules/"):
     return lib.replace(prefix, "")
 
@@ -26,3 +27,4 @@ def cjs_bundle(name, external_libs = [], format = "cjs", output = None, minify =
         target = target,
         **kwargs,
     )
+

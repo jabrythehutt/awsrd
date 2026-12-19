@@ -110,15 +110,21 @@ export class CreateCommandProvider implements CommandProvider {
           account,
           props: request,
         });
-        await lastValueFrom(
-          messages.pipe(
-            tap((m) =>
-              progress.report({
-                message: m.message,
-              }),
+        try {
+          await lastValueFrom(
+            messages.pipe(
+              tap((m) =>
+                progress.report({
+                  message: m.message,
+                }),
+              ),
             ),
-          ),
-        );
+          );
+        } catch (err) {
+          console.error(err);
+          throw err;
+        }
+        
         this.instanceStore.refresh();
       },
     );
