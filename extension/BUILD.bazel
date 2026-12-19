@@ -19,7 +19,6 @@ ts_project(
     ) + ["//:package"],
     deps = [
         "//:node_modules/@aws-sdk/client-ec2",
-        "//:node_modules/@types/node",
         "//:node_modules/@types/vscode",
         "//aws-client",
         "//command",

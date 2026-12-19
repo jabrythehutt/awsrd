@@ -7,6 +7,6 @@ def ts_project(name, resolve_json_module = True, declaration = True, source_map 
         resolve_json_module = resolve_json_module,
         declaration = declaration,
         tsconfig = tsconfig,
-        deps = deps + ["//:node_modules/tslib"],
+        deps = deps + ["//:node_modules/tslib", "//:node_modules/@types/node", "//:node_modules/@types/jest"],
         **kwargs,
     )

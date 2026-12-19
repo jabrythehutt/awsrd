@@ -12,7 +12,6 @@ ts_project(
         exclude = test_srcs,
     ) + ["//:package"],
     deps = [
-        "//:node_modules/@types/node",
         "//:node_modules/rxjs",
         "//aws-client",
         "//rxjs",
@@ -24,7 +23,6 @@ ts_project(
     srcs = glob(test_srcs) + ["//:package"],
     deps = [
         package_name(),
-        "//:node_modules/@types/jest",
     ],
 )
 
