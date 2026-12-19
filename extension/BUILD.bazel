@@ -1,5 +1,5 @@
-load("@aspect_bazel_lib//lib:copy_to_directory.bzl", "copy_to_directory")
 load("@aspect_rules_js//js:defs.bzl", "js_run_binary")
+load("@bazel_lib//lib:copy_to_directory.bzl", "copy_to_directory")
 load("@npm//:@vscode/vsce/package_json.bzl", "bin")
 load("//:ts_project.bzl", "ts_project")
 load("//bundle:index.bzl", "cjs_bundle")

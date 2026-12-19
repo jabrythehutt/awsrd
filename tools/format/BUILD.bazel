@@ -1,5 +1,5 @@
-load("@aspect_rules_lint//format:defs.bzl", "format_multirun")
 load("@npm//:prettier/package_json.bzl", prettier = "bin")
+load("@rules_lint//format:defs.bzl", "format_multirun")
 
 prettier.prettier_binary(
     name = "prettier",
@@ -18,9 +18,9 @@ format_multirun(
     name = "format",
     html = ":prettier",
     javascript = ":prettier",
-    jsonnet = "@aspect_rules_lint//format:jsonnetfmt",
+    jsonnet = "@rules_lint//format:jsonnetfmt",
     markdown = ":prettier",
-    shell = "@aspect_rules_lint//format:shfmt",
+    shell = "@rules_lint//format:shfmt",
     starlark = "@buildifier_prebuilt//:buildifier",
     visibility = ["//:__subpackages__"],
     xml = ":prettier",

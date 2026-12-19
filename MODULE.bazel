@@ -1,15 +1,14 @@
-bazel_dep(name = "aspect_rules_js", version = "2.3.5")
-bazel_dep(name = "rules_nodejs", version = "6.3.4")
+bazel_dep(name = "aspect_rules_js", version = "3.6.1")
+bazel_dep(name = "rules_nodejs", version = "6.7.7")
 
 node = use_extension("@rules_nodejs//nodejs:extensions.bzl", "node", dev_dependency = True)
-node.toolchain(node_version = "22.14.0")
+node.toolchain(node_version = "24.24.0")
 
 npm = use_extension("@aspect_rules_js//npm:extensions.bzl", "npm", dev_dependency = True)
 npm.npm_translate_lock(
     name = "npm",
     data = [
         "//:package.json",
-        "//:patches/@vscode__vsce.patch",
     ],
     npmrc = "//:.npmrc",
     patch_args = {
@@ -21,41 +20,29 @@ npm.npm_translate_lock(
 )
 use_repo(npm, "npm")
 
-bazel_dep(name = "rules_pkg", version = "1.1.0")
-
-pnpm = use_extension("@aspect_rules_js//npm:extensions.bzl", "pnpm")
-pnpm.pnpm(
-    name = "pnpm",
-    pnpm_version = "10.6.5",
-)
-
-# Allows developers to use the matching pnpm version, for example:
-# bazel run -- @pnpm --dir /home/runner/work/rules_js/rules_js install
+pnpm = use_extension("@aspect_rules_js//npm:extensions.bzl", "pnpm", dev_dependency = True)
 use_repo(pnpm, "pnpm")
 
-bazel_dep(name = "aspect_rules_ts", version = "3.5.1")
+bazel_dep(name = "rules_pkg", version = "1.3.0")
+bazel_dep(name = "aspect_rules_ts", version = "3.10.1")
 
-rules_ts_ext = use_extension(
-    "@aspect_rules_ts//ts:extensions.bzl",
-    "ext",
-    dev_dependency = True,
+typescript = use_extension("@aspect_rules_ts//ts:extensions.bzl", "typescript", dev_dependency = True)
+typescript.deps(
+    version_from = "//:package.json",
 )
-rules_ts_ext.deps(
-    ts_version_from = "//:package.json",
+use_repo(typescript, "npm_typescript")
+
+bazel_dep(name = "aspect_rules_esbuild", version = "0.27.1")
+bazel_dep(name = "bazel_lib", version = "3.9.0")
+bazel_dep(name = "rules_lint", version = "3.0.0")
+archive_override(
+    module_name = "rules_lint",
+    integrity = "sha256-Sgf7KfkqABo5CZ/HkzSj0UqnCZEeaeSWvaIDevNWjGk=",
+    strip_prefix = "rules_lint-3.0.0",
+    urls = [
+        "https://github.com/aspect-build/rules_lint/archive/refs/tags/v3.0.0.tar.gz",
+    ],
 )
-use_repo(rules_ts_ext, "npm_typescript")
-
-bazel_dep(name = "aspect_rules_esbuild", version = "0.21.0")
-
-esbuild = use_extension("@aspect_rules_esbuild//esbuild:extensions.bzl", "esbuild")
-esbuild.toolchain(
-    name = "esbuild",
-    esbuild_version = "0.23.0",
-)
-use_repo(esbuild, "esbuild_toolchains")
-
-bazel_dep(name = "aspect_bazel_lib", version = "2.14.0")
-bazel_dep(name = "aspect_rules_lint", version = "1.2.2")
 
 node_dev = use_extension(
     "@rules_nodejs//nodejs:extensions.bzl",
@@ -64,15 +51,12 @@ node_dev = use_extension(
 )
 use_repo(node_dev, "nodejs_toolchains")
 
-# bazel_dep(name = "aspect_rules_lint", version = "1.3.0")
+bazel_dep(name = "buildifier_prebuilt", version = "10.3.0.2", dev_dependency = True)
 
-bazel_dep(name = "buildifier_prebuilt", version = "8.0.1", dev_dependency = True)
-
-bazel_dep(name = "aspect_rules_swc", version = "2.0.1")
-bazel_dep(name = "bazel_skylib", version = "1.7.1")
-bazel_dep(name = "aspect_rules_jest", version = "0.22.0")
-bazel_dep(name = "rules_oci", version = "2.2.3")
-bazel_dep(name = "platforms", version = "0.0.10")
+bazel_dep(name = "bazel_skylib", version = "1.9.2")
+bazel_dep(name = "aspect_rules_jest", version = "0.26.0")
+bazel_dep(name = "rules_oci", version = "2.3.5")
+bazel_dep(name = "platforms", version = "1.1.0")
 
 bazel_dep(name = "rules_multitool", version = "1.11.1", dev_dependency = True)
 
