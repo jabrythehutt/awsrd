@@ -1,5 +1,4 @@
 import {
-  DescribeInstancesCommandOutput,
   EC2Client,
   Instance,
   paginateDescribeInstances,
@@ -11,14 +10,16 @@ import {
   combineLatest,
   distinctUntilChanged,
   filter,
+  from,
   map,
+  mergeMap,
   pairwise,
-  shareReplay,
   switchMap,
+  tap,
+  toArray,
 } from "rxjs";
 import { AwsClientFactory } from "../aws-client";
-import { toPromise } from "../rxjs";
-import flatten from "lodash/flatten";
+import { shareLast, toPromise } from "../rxjs";
 import isEqual from "lodash/isEqual";
 
 export class InstanceStore {
@@ -30,8 +31,12 @@ export class InstanceStore {
   constructor(clientFactory: AwsClientFactory) {
     this.ec2Client = clientFactory.createAwsClient(EC2Client);
     this.instances = combineLatest([this.ec2Client, this.refreshSubject]).pipe(
-      switchMap(([client]) => this.listAll(client)),
-      shareReplay(1),
+      switchMap(([client]) => from(paginateDescribeInstances(({client}), {})).pipe(
+        mergeMap(items => items.Reservations ?? []),
+        mergeMap(r => r.Instances ?? []),
+        toArray(),
+      )),
+      shareLast(),
     );
     const toInstanceId = (instance: Instance) => instance.InstanceId as string;
 
@@ -39,6 +44,7 @@ export class InstanceStore {
       map((instances) => instances.map(toInstanceId)),
       map((instanceIds) => instanceIds.sort()),
       distinctUntilChanged(isEqual),
+      shareLast()
     );
     this.changes = this.instances.pipe(
       map((instances) =>
@@ -61,30 +67,6 @@ export class InstanceStore {
     this.refresh();
   }
 
-  protected async listAll(client: EC2Client): Promise<Instance[]> {
-    const instances: Instance[] = [];
-    try {
-      for await (const response of paginateDescribeInstances({ client }, {})) {
-        instances.push(...this.toInstances(response));
-      }
-    } catch (err) {
-      if (
-        !["UnauthorizedOperation", "AuthFailure"].includes((err as Error).name)
-      ) {
-        console.error(err);
-        throw err;
-      }
-    }
-
-    return instances;
-  }
-
-  protected toInstances(response: DescribeInstancesCommandOutput): Instance[] {
-    return flatten(
-      response.Reservations?.map((r) => r.Instances) as Instance[][],
-    );
-  }
-
   async describe(instanceId: string): Promise<Instance | undefined> {
     const instances = await toPromise(this.instances);
     return instances.find((i) => i.InstanceId === instanceId);
@@ -94,3 +76,5 @@ export class InstanceStore {
     this.refreshSubject.next();
   }
 }
+
+

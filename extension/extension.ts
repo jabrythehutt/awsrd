@@ -25,6 +25,7 @@ export async function activate(context: ExtensionContext) {
   const regionStore = new RegionStore();
   const credentials$ = createCredentialStore(profileStore.value);
   const serviceFactory = new AwsClientFactory(credentials$, regionStore.value);
+  
   const stateResolver = new InstanceStateResolver(serviceFactory);
   const instanceStarter = new InstanceStarter(serviceFactory, stateResolver);
   const explorerView = explorerViews[0];
