@@ -18,4 +18,3 @@ def to_package_args_choice(base_args):
             choices[config_name] = base_args + ["--target", vsc_target_name]
 
     return choices
-

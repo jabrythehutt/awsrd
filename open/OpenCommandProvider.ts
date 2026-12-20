@@ -8,6 +8,7 @@ import { Observable } from "rxjs";
 import {
   ConfigurationTarget,
   ExtensionContext,
+  ExtensionMode,
   ProgressLocation,
   Uri,
   commands,
@@ -38,7 +39,7 @@ export class OpenCommandProvider implements CommandProvider<string> {
       proxyScriptPath: string;
       sessionManagerPath: string;
     },
-  ) {}
+  ) { }
 
   protected async createSshConfig(storageDir: string): Promise<string> {
     const keyPairPaths = await this.generateKeyPair(storageDir);
@@ -166,9 +167,15 @@ export class OpenCommandProvider implements CommandProvider<string> {
           const uri = Uri.parse(
             this.toConnectionString({ hostName: instanceId, user, port: 22 }),
           );
-          await commands.executeCommand("vscode.openFolder", uri, {
-            forceNewWindow: true,
-          });
+          const isDev = this.context.extensionMode === ExtensionMode.Development;
+          await commands.executeCommand(
+            'vscode.openFolder',
+            uri,
+            {
+              forceNewWindow: !isDev,
+              forceReuseWindow: isDev
+            }
+          );
         }
       },
     );

@@ -4,6 +4,11 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  '@vscode/vsce':
+    hash: b09f1695427a0bb57b06148d4ff3bc642fff640fff0a4838e12566a91435f75d
+    path: patches/@vscode__vsce.patch
+
 importers:
 
   .:
@@ -74,7 +79,7 @@ importers:
         version: 17.0.35
       '@vscode/vsce':
         specifier: 4.1.1
-        version: 4.1.1
+        version: 4.1.1(patch_hash=b09f1695427a0bb57b06148d4ff3bc642fff640fff0a4838e12566a91435f75d)
       aws-cdk:
         specifier: ^2
         version: 2.1151.0
@@ -4652,7 +4657,7 @@ snapshots:
       '@vscode/vsce-sign-win32-arm64': 2.0.8
       '@vscode/vsce-sign-win32-x64': 2.0.8
 
-  '@vscode/vsce@4.1.1':
+  '@vscode/vsce@4.1.1(patch_hash=b09f1695427a0bb57b06148d4ff3bc642fff640fff0a4838e12566a91435f75d)':
     dependencies:
       '@azure/identity': 4.14.1
       '@napi-rs/keyring': 1.3.0

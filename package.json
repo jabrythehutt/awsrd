@@ -30,43 +30,43 @@
     "@aws/cloudformation-validate": "^1"
   },
   "devDependencies": {
-    "@aws-cdk/aws-service-spec": "^0",
-    "@aws-sdk/types": "^3",
-    "@aws-sdk/client-ec2": "^3",
-    "@aws-sdk/client-ssm": "^3",
-    "@aws-sdk/client-cloudformation": "^3",
-    "@aws-sdk/client-sts": "^3",
-    "@aws-sdk/client-ec2-instance-connect": "^3",
-    "@aws-sdk/xml-builder": "^3",
-    "@aws-sdk/credential-providers": "^3",
-    "@smithy/shared-ini-file-loader": "^4.3.0",
     "aws-cdk-lib": "^2",
-    "cdk-monitoring-constructs": "11.0.0",
     "constructs": "10.8.1",
-    "lodash": "4.18.1",
-    "sshpk": "1.18.0",
-    "yargs": "18.2.1",
-    "tslib": "2.9.1",
-    "rxjs": "7.8.2",
-    "validator": "13.15.35",
-    "aws-cdk": "^2",
+    "@aws-cdk/aws-service-spec": "^0",
+    "@aws-sdk/client-cloudformation": "^3",
+    "@aws-sdk/client-ec2": "^3",
+    "@aws-sdk/client-ec2-instance-connect": "^3",
+    "@aws-sdk/client-ssm": "^3",
+    "@aws-sdk/client-sts": "^3",
+    "@aws-sdk/credential-providers": "^3",
+    "@aws-sdk/types": "^3",
+    "@aws-sdk/xml-builder": "^3",
+    "@eslint/js": "9.23.0",
+    "@smithy/shared-ini-file-loader": "^4.3.0",
     "@types/aws-lambda": "8.10.165",
-    "@types/validator": "13.15.11",
+    "@types/jest": "30.0.0",
     "@types/lodash": "4.17.28",
-    "@types/vscode": "1.98.0",
     "@types/node": "26.6.12",
     "@types/sshpk": "1.17.5",
+    "@types/validator": "13.15.11",
+    "@types/vscode": "1.98.0",
     "@types/yargs": "17.0.35",
-    "@types/jest": "30.0.0",
-    "typescript": "7.0.2",
+    "@vscode/vsce": "4.1.1",
+    "aws-cdk": "^2",
+    "cdk-monitoring-constructs": "11.0.0",
+    "eslint": "9.23.0",
     "jest": "30.5.2",
     "jest-cli": "30.5.2",
     "jest-junit": "17.0.0",
-    "@vscode/vsce": "4.1.1",
+    "lodash": "4.18.1",
     "prettier": "3.10.3",
-    "@eslint/js": "9.23.0",
+    "rxjs": "7.8.2",
+    "sshpk": "1.18.0",
+    "tslib": "2.9.1",
+    "typescript": "7.0.2",
     "typescript-eslint": "8.28.0",
-    "eslint": "9.23.0"
+    "validator": "13.15.35",
+    "yargs": "18.2.1"
   },
   "extensionDependencies": [
     "ms-vscode-remote.remote-ssh"
@@ -269,6 +269,9 @@
     }
   },
   "pnpm": {
-    "onlyBuiltDependencies": []
+    "onlyBuiltDependencies": [],
+    "patchedDependencies": {
+      "@vscode/vsce": "patches/@vscode__vsce.patch"
+    }
   }
 }
