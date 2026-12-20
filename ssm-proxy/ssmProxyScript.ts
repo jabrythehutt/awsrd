@@ -1,7 +1,7 @@
 import yargs from "yargs";
 import { of } from "rxjs";
 import { EC2InstanceConnectClient } from "@aws-sdk/client-ec2-instance-connect";
-import { readFile } from "fs/promises";
+import { readFile } from "node:fs/promises";
 import { hideBin } from "yargs/helpers";
 import { PingStatus } from "@aws-sdk/client-ssm";
 import {

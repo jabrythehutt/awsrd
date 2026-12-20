@@ -53,7 +53,7 @@ cjs_bundle(
     ],
     define = {
         "process.env.PROXY_SCRIPT_PATH": '"$(rootpath //ssm-proxy:script)"',
-        "process.env.SESSION_MANAGER_PATH": '"$(rootpath //tools/ssm:session-manager-plugin)"',
+        "process.env.SESSION_MANAGER_PATH": '"session-manager-plugin"',
         "process.env.STOPPER_BUNDLE_PATH": '"$(rootpath //deployer:stopper_bundle)"',
     },
     entry_point = "extension.js",
