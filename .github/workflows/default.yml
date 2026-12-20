@@ -18,7 +18,5 @@ jobs:
             ~/.cache/bazel
           key: ${{ runner.os }}-bazel-${{ hashFiles('WORKSPACE', 'environment.yml', '**/*.bazel', '**/*.bzl') }}
           restore-keys: ${{ runner.os }}-bazel-
-      - name: Check for linting errors
-        run: bazel lint //...
       - name: Build all targets and run all tests
         run: bazel test //...

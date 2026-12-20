@@ -70,6 +70,7 @@ export async function activate(context: ExtensionContext) {
     instanceStore,
     profileStore,
     awsContextResolver,
+    serviceFactory
   );
   const regionCommandProvider = new RegionCommandProvider();
   const profileCommandProvider = new ProfileCommandProvider();

@@ -1,14 +1,14 @@
-import { _InstanceType } from "@aws-sdk/client-ec2";
+import { _InstanceType, EC2Client, InstanceTypeOffering } from "@aws-sdk/client-ec2";
 import { CommandProvider, StackArg } from "../command";
 import { ProgressLocation, window } from "vscode";
 import validator from "validator";
-import { InstanceStore } from "../ec2";
+import { InstanceStore, listAvailableInstanceTypes } from "../ec2";
 import { defaultRootVolumeSizeGb } from "./defaultRootVolumeSizeGb";
 import { Deployer } from "../deployer";
 import { ProfileStore } from "../profile";
-import { toPromise } from "../rxjs";
-import { combineLatest, lastValueFrom, tap } from "rxjs";
-import { AwsContextResolver } from "../aws-client";
+import { shareLast, toPromise } from "../rxjs";
+import { combineLatest, lastValueFrom, Observable, switchMap, tap } from "rxjs";
+import { AwsClientFactory, AwsContextResolver } from "../aws-client";
 
 export class CreateCommandProvider implements CommandProvider {
   pickers: Record<StackArg, () => Promise<string | undefined>> = {
@@ -18,12 +18,20 @@ export class CreateCommandProvider implements CommandProvider {
     [StackArg.ImageId]: () => this.requestImageId(),
   };
 
+  readonly instanceTypes$: Observable<InstanceTypeOffering[]>;
+
   constructor(
     private deployer: Deployer,
     private instanceStore: InstanceStore,
     private profileStore: ProfileStore,
     private contextResolver: AwsContextResolver,
-  ) {}
+    clientFactory: AwsClientFactory
+  ) {
+    this.instanceTypes$ = clientFactory.createAwsClient(EC2Client).pipe(
+      switchMap(client => listAvailableInstanceTypes(client)),
+      shareLast()
+    )
+  }
 
   protected async requestImageId(): Promise<string | undefined> {
     return window.showInputBox({
@@ -33,10 +41,12 @@ export class CreateCommandProvider implements CommandProvider {
   }
 
   protected async requestInstanceType(): Promise<string | undefined> {
-    return window.showQuickPick(Object.values(_InstanceType), {
+    const instanceTypes = await toPromise(this.instanceTypes$);
+    return window.showQuickPick(instanceTypes.map(i => i.InstanceType!), {
       title: "Select an instance type",
     });
   }
+
   protected async requestRootVolumeSize(): Promise<string | undefined> {
     const maxSize = 16000;
     return window.showInputBox({

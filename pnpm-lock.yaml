@@ -9,41 +9,41 @@ importers:
   .:
     dependencies:
       '@aws-cdk/toolkit-lib':
-        specifier: 1.48.1
+        specifier: ^1.48.1
         version: 1.48.1(@aws-cdk/cli-plugin-contract@2.182.3)
       '@aws/cloudformation-validate':
-        specifier: 1.18.0
+        specifier: ^1
         version: 1.18.0
     devDependencies:
       '@aws-sdk/client-cloudformation':
-        specifier: 3.1194.0
+        specifier: ^3
         version: 3.1194.0
       '@aws-sdk/client-ec2':
-        specifier: 3.1194.0
+        specifier: ^3
         version: 3.1194.0
       '@aws-sdk/client-ec2-instance-connect':
-        specifier: 3.1194.0
+        specifier: ^3
         version: 3.1194.0
       '@aws-sdk/client-ssm':
-        specifier: 3.1194.0
+        specifier: ^3
         version: 3.1194.0
       '@aws-sdk/client-sts':
-        specifier: 3.1194.0
+        specifier: ^3
         version: 3.1194.0
       '@aws-sdk/credential-providers':
-        specifier: 3.1194.0
+        specifier: ^3
         version: 3.1194.0
       '@aws-sdk/types':
-        specifier: 3.975.2
+        specifier: ^3
         version: 3.975.2
       '@aws-sdk/xml-builder':
-        specifier: 3.972.45
+        specifier: ^3
         version: 3.972.45
       '@eslint/js':
         specifier: 9.23.0
         version: 9.23.0
       '@smithy/shared-ini-file-loader':
-        specifier: 4.7.2
+        specifier: ^4.3.0
         version: 4.7.2
       '@types/aws-lambda':
         specifier: 8.10.165
@@ -76,7 +76,7 @@ importers:
         specifier: 2.1151.0
         version: 2.1151.0
       aws-cdk-lib:
-        specifier: 2.279.0
+        specifier: ^2
         version: 2.279.0(constructs@10.8.1)
       cdk-monitoring-constructs:
         specifier: 11.0.0
@@ -1202,10 +1202,6 @@ packages:
     resolution: {integrity: sha512-+sKqDBQqb036hh4NPaUiEkYFkTUGYzRsn3EuFhyfQfMy6oGHEUJDurLP9Ufb5dasr/XiAmPNMr6wa9afjQB+Gw==}
     engines: {node: '>=18.0.0'}
 
-  '@smithy/config-resolver@4.1.0':
-    resolution: {integrity: sha512-8smPlwhga22pwl23fM5ew4T9vfLUCeFXlcqNOCD5M5h8VmNPNUE9j6bQSuRXpDSV11L/E/SwEBQuW8hr6+nS1A==}
-    engines: {node: '>=18.0.0'}
-
   '@smithy/config-resolver@4.7.2':
     resolution: {integrity: sha512-Y1XfSefHIOub9762qm3ShafdlEE/Va8h3kLUeMq765fNeWeNLcOP2YUPr86H1SlyGwZTOqQ67RlBZPZ3k9Djgg==}
     engines: {node: '>=18.0.0'}
@@ -1288,10 +1284,6 @@ packages:
 
   '@smithy/middleware-stack@4.0.2':
     resolution: {integrity: sha512-eSPVcuJJGVYrFYu2hEq8g8WWdJav3sdrI4o2c6z/rjnYDd3xH9j9E7deZQCzFn4QvGPouLngH3dQ+QVTxv5bOQ==}
-    engines: {node: '>=18.0.0'}
-
-  '@smithy/node-config-provider@4.0.2':
-    resolution: {integrity: sha512-WgCkILRZfJwJ4Da92a6t3ozN/zcvYyJGUTmfGbgS/FkCcoCjl7G4FJaCDN1ySdvLvemnQeo25FdkyMSTSwulsw==}
     engines: {node: '>=18.0.0'}
 
   '@smithy/node-config-provider@4.6.2':
@@ -3581,7 +3573,7 @@ snapshots:
       '@aws-sdk/util-endpoints': 3.775.0
       '@aws-sdk/util-user-agent-browser': 3.775.0
       '@aws-sdk/util-user-agent-node': 3.775.0
-      '@smithy/config-resolver': 4.1.0
+      '@smithy/config-resolver': 4.7.2
       '@smithy/core': 3.43.3
       '@smithy/fetch-http-handler': 5.8.1
       '@smithy/hash-node': 4.0.2
@@ -3591,7 +3583,7 @@ snapshots:
       '@smithy/middleware-retry': 4.1.0
       '@smithy/middleware-serde': 4.0.3
       '@smithy/middleware-stack': 4.0.2
-      '@smithy/node-config-provider': 4.0.2
+      '@smithy/node-config-provider': 4.6.2
       '@smithy/node-http-handler': 4.14.2
       '@smithy/protocol-http': 5.1.0
       '@smithy/smithy-client': 4.15.2
@@ -3637,7 +3629,7 @@ snapshots:
       '@aws-sdk/util-endpoints': 3.775.0
       '@aws-sdk/util-user-agent-browser': 3.775.0
       '@aws-sdk/util-user-agent-node': 3.775.0
-      '@smithy/config-resolver': 4.1.0
+      '@smithy/config-resolver': 4.7.2
       '@smithy/core': 3.43.3
       '@smithy/fetch-http-handler': 5.8.1
       '@smithy/hash-node': 4.0.2
@@ -3647,7 +3639,7 @@ snapshots:
       '@smithy/middleware-retry': 4.1.0
       '@smithy/middleware-serde': 4.0.3
       '@smithy/middleware-stack': 4.0.2
-      '@smithy/node-config-provider': 4.0.2
+      '@smithy/node-config-provider': 4.6.2
       '@smithy/node-http-handler': 4.14.2
       '@smithy/protocol-http': 5.1.0
       '@smithy/smithy-client': 4.15.2
@@ -3706,7 +3698,7 @@ snapshots:
       '@aws-sdk/util-endpoints': 3.775.0
       '@aws-sdk/util-user-agent-browser': 3.775.0
       '@aws-sdk/util-user-agent-node': 3.775.0
-      '@smithy/config-resolver': 4.1.0
+      '@smithy/config-resolver': 4.7.2
       '@smithy/core': 3.43.3
       '@smithy/eventstream-serde-browser': 4.0.2
       '@smithy/eventstream-serde-config-resolver': 4.1.0
@@ -3719,7 +3711,7 @@ snapshots:
       '@smithy/middleware-retry': 4.1.0
       '@smithy/middleware-serde': 4.0.3
       '@smithy/middleware-stack': 4.0.2
-      '@smithy/node-config-provider': 4.0.2
+      '@smithy/node-config-provider': 4.6.2
       '@smithy/node-http-handler': 4.14.2
       '@smithy/protocol-http': 5.1.0
       '@smithy/smithy-client': 4.15.2
@@ -3755,7 +3747,7 @@ snapshots:
       '@aws-sdk/util-endpoints': 3.775.0
       '@aws-sdk/util-user-agent-browser': 3.775.0
       '@aws-sdk/util-user-agent-node': 3.775.0
-      '@smithy/config-resolver': 4.1.0
+      '@smithy/config-resolver': 4.7.2
       '@smithy/core': 3.43.3
       '@smithy/fetch-http-handler': 5.8.1
       '@smithy/hash-node': 4.0.2
@@ -3765,7 +3757,7 @@ snapshots:
       '@smithy/middleware-retry': 4.1.0
       '@smithy/middleware-serde': 4.0.3
       '@smithy/middleware-stack': 4.0.2
-      '@smithy/node-config-provider': 4.0.2
+      '@smithy/node-config-provider': 4.6.2
       '@smithy/node-http-handler': 4.14.2
       '@smithy/protocol-http': 5.1.0
       '@smithy/smithy-client': 4.15.2
@@ -3822,7 +3814,7 @@ snapshots:
       '@aws-sdk/util-endpoints': 3.775.0
       '@aws-sdk/util-user-agent-browser': 3.775.0
       '@aws-sdk/util-user-agent-node': 3.775.0
-      '@smithy/config-resolver': 4.1.0
+      '@smithy/config-resolver': 4.7.2
       '@smithy/core': 3.43.3
       '@smithy/fetch-http-handler': 5.8.1
       '@smithy/hash-node': 4.0.2
@@ -3832,7 +3824,7 @@ snapshots:
       '@smithy/middleware-retry': 4.1.0
       '@smithy/middleware-serde': 4.0.3
       '@smithy/middleware-stack': 4.0.2
-      '@smithy/node-config-provider': 4.0.2
+      '@smithy/node-config-provider': 4.6.2
       '@smithy/node-http-handler': 4.14.2
       '@smithy/protocol-http': 5.1.0
       '@smithy/smithy-client': 4.15.2
@@ -3867,7 +3859,7 @@ snapshots:
       '@aws-sdk/util-endpoints': 3.775.0
       '@aws-sdk/util-user-agent-browser': 3.775.0
       '@aws-sdk/util-user-agent-node': 3.775.0
-      '@smithy/config-resolver': 4.1.0
+      '@smithy/config-resolver': 4.7.2
       '@smithy/core': 3.43.3
       '@smithy/fetch-http-handler': 5.8.1
       '@smithy/hash-node': 4.0.2
@@ -3877,7 +3869,7 @@ snapshots:
       '@smithy/middleware-retry': 4.1.0
       '@smithy/middleware-serde': 4.0.3
       '@smithy/middleware-stack': 4.0.2
-      '@smithy/node-config-provider': 4.0.2
+      '@smithy/node-config-provider': 4.6.2
       '@smithy/node-http-handler': 4.14.2
       '@smithy/protocol-http': 5.1.0
       '@smithy/smithy-client': 4.15.2
@@ -3914,7 +3906,7 @@ snapshots:
       '@aws-sdk/util-endpoints': 3.775.0
       '@aws-sdk/util-user-agent-browser': 3.775.0
       '@aws-sdk/util-user-agent-node': 3.775.0
-      '@smithy/config-resolver': 4.1.0
+      '@smithy/config-resolver': 4.7.2
       '@smithy/core': 3.43.3
       '@smithy/fetch-http-handler': 5.8.1
       '@smithy/hash-node': 4.0.2
@@ -3924,7 +3916,7 @@ snapshots:
       '@smithy/middleware-retry': 4.1.0
       '@smithy/middleware-serde': 4.0.3
       '@smithy/middleware-stack': 4.0.2
-      '@smithy/node-config-provider': 4.0.2
+      '@smithy/node-config-provider': 4.6.2
       '@smithy/node-http-handler': 4.14.2
       '@smithy/protocol-http': 5.1.0
       '@smithy/smithy-client': 4.15.2
@@ -3959,7 +3951,7 @@ snapshots:
       '@aws-sdk/util-endpoints': 3.775.0
       '@aws-sdk/util-user-agent-browser': 3.775.0
       '@aws-sdk/util-user-agent-node': 3.775.0
-      '@smithy/config-resolver': 4.1.0
+      '@smithy/config-resolver': 4.7.2
       '@smithy/core': 3.43.3
       '@smithy/fetch-http-handler': 5.8.1
       '@smithy/hash-node': 4.0.2
@@ -3969,7 +3961,7 @@ snapshots:
       '@smithy/middleware-retry': 4.1.0
       '@smithy/middleware-serde': 4.0.3
       '@smithy/middleware-stack': 4.0.2
-      '@smithy/node-config-provider': 4.0.2
+      '@smithy/node-config-provider': 4.6.2
       '@smithy/node-http-handler': 4.14.2
       '@smithy/protocol-http': 5.1.0
       '@smithy/smithy-client': 4.15.2
@@ -4004,7 +3996,7 @@ snapshots:
       '@aws-sdk/util-endpoints': 3.775.0
       '@aws-sdk/util-user-agent-browser': 3.775.0
       '@aws-sdk/util-user-agent-node': 3.775.0
-      '@smithy/config-resolver': 4.1.0
+      '@smithy/config-resolver': 4.7.2
       '@smithy/core': 3.43.3
       '@smithy/fetch-http-handler': 5.8.1
       '@smithy/hash-node': 4.0.2
@@ -4014,7 +4006,7 @@ snapshots:
       '@smithy/middleware-retry': 4.1.0
       '@smithy/middleware-serde': 4.0.3
       '@smithy/middleware-stack': 4.0.2
-      '@smithy/node-config-provider': 4.0.2
+      '@smithy/node-config-provider': 4.6.2
       '@smithy/node-http-handler': 4.14.2
       '@smithy/protocol-http': 5.1.0
       '@smithy/smithy-client': 4.15.2
@@ -4048,7 +4040,7 @@ snapshots:
       '@aws-sdk/util-endpoints': 3.775.0
       '@aws-sdk/util-user-agent-browser': 3.775.0
       '@aws-sdk/util-user-agent-node': 3.775.0
-      '@smithy/config-resolver': 4.1.0
+      '@smithy/config-resolver': 4.7.2
       '@smithy/core': 3.43.3
       '@smithy/eventstream-serde-browser': 4.0.2
       '@smithy/eventstream-serde-config-resolver': 4.1.0
@@ -4061,7 +4053,7 @@ snapshots:
       '@smithy/middleware-retry': 4.1.0
       '@smithy/middleware-serde': 4.0.3
       '@smithy/middleware-stack': 4.0.2
-      '@smithy/node-config-provider': 4.0.2
+      '@smithy/node-config-provider': 4.6.2
       '@smithy/node-http-handler': 4.14.2
       '@smithy/protocol-http': 5.1.0
       '@smithy/smithy-client': 4.15.2
@@ -4099,7 +4091,7 @@ snapshots:
       '@aws-sdk/util-user-agent-browser': 3.775.0
       '@aws-sdk/util-user-agent-node': 3.775.0
       '@aws-sdk/xml-builder': 3.775.0
-      '@smithy/config-resolver': 4.1.0
+      '@smithy/config-resolver': 4.7.2
       '@smithy/core': 3.43.3
       '@smithy/fetch-http-handler': 5.8.1
       '@smithy/hash-node': 4.0.2
@@ -4109,7 +4101,7 @@ snapshots:
       '@smithy/middleware-retry': 4.1.0
       '@smithy/middleware-serde': 4.0.3
       '@smithy/middleware-stack': 4.0.2
-      '@smithy/node-config-provider': 4.0.2
+      '@smithy/node-config-provider': 4.6.2
       '@smithy/node-http-handler': 4.14.2
       '@smithy/protocol-http': 5.1.0
       '@smithy/smithy-client': 4.15.2
@@ -4153,7 +4145,7 @@ snapshots:
       '@aws-sdk/util-user-agent-browser': 3.775.0
       '@aws-sdk/util-user-agent-node': 3.775.0
       '@aws-sdk/xml-builder': 3.775.0
-      '@smithy/config-resolver': 4.1.0
+      '@smithy/config-resolver': 4.7.2
       '@smithy/core': 3.43.3
       '@smithy/eventstream-serde-browser': 4.0.2
       '@smithy/eventstream-serde-config-resolver': 4.1.0
@@ -4169,7 +4161,7 @@ snapshots:
       '@smithy/middleware-retry': 4.1.0
       '@smithy/middleware-serde': 4.0.3
       '@smithy/middleware-stack': 4.0.2
-      '@smithy/node-config-provider': 4.0.2
+      '@smithy/node-config-provider': 4.6.2
       '@smithy/node-http-handler': 4.14.2
       '@smithy/protocol-http': 5.1.0
       '@smithy/smithy-client': 4.15.2
@@ -4205,7 +4197,7 @@ snapshots:
       '@aws-sdk/util-endpoints': 3.775.0
       '@aws-sdk/util-user-agent-browser': 3.775.0
       '@aws-sdk/util-user-agent-node': 3.775.0
-      '@smithy/config-resolver': 4.1.0
+      '@smithy/config-resolver': 4.7.2
       '@smithy/core': 3.43.3
       '@smithy/fetch-http-handler': 5.8.1
       '@smithy/hash-node': 4.0.2
@@ -4215,7 +4207,7 @@ snapshots:
       '@smithy/middleware-retry': 4.1.0
       '@smithy/middleware-serde': 4.0.3
       '@smithy/middleware-stack': 4.0.2
-      '@smithy/node-config-provider': 4.0.2
+      '@smithy/node-config-provider': 4.6.2
       '@smithy/node-http-handler': 4.14.2
       '@smithy/protocol-http': 5.1.0
       '@smithy/smithy-client': 4.15.2
@@ -4251,7 +4243,7 @@ snapshots:
       '@aws-sdk/util-endpoints': 3.775.0
       '@aws-sdk/util-user-agent-browser': 3.775.0
       '@aws-sdk/util-user-agent-node': 3.775.0
-      '@smithy/config-resolver': 4.1.0
+      '@smithy/config-resolver': 4.7.2
       '@smithy/core': 3.43.3
       '@smithy/fetch-http-handler': 5.8.1
       '@smithy/hash-node': 4.0.2
@@ -4261,7 +4253,7 @@ snapshots:
       '@smithy/middleware-retry': 4.1.0
       '@smithy/middleware-serde': 4.0.3
       '@smithy/middleware-stack': 4.0.2
-      '@smithy/node-config-provider': 4.0.2
+      '@smithy/node-config-provider': 4.6.2
       '@smithy/node-http-handler': 4.14.2
       '@smithy/protocol-http': 5.1.0
       '@smithy/smithy-client': 4.15.2
@@ -4307,7 +4299,7 @@ snapshots:
       '@aws-sdk/util-endpoints': 3.775.0
       '@aws-sdk/util-user-agent-browser': 3.775.0
       '@aws-sdk/util-user-agent-node': 3.775.0
-      '@smithy/config-resolver': 4.1.0
+      '@smithy/config-resolver': 4.7.2
       '@smithy/core': 3.43.3
       '@smithy/fetch-http-handler': 5.8.1
       '@smithy/hash-node': 4.0.2
@@ -4317,7 +4309,7 @@ snapshots:
       '@smithy/middleware-retry': 4.1.0
       '@smithy/middleware-serde': 4.0.3
       '@smithy/middleware-stack': 4.0.2
-      '@smithy/node-config-provider': 4.0.2
+      '@smithy/node-config-provider': 4.6.2
       '@smithy/node-http-handler': 4.14.2
       '@smithy/protocol-http': 5.1.0
       '@smithy/smithy-client': 4.15.2
@@ -4352,7 +4344,7 @@ snapshots:
     dependencies:
       '@aws-sdk/types': 3.775.0
       '@smithy/core': 3.43.3
-      '@smithy/node-config-provider': 4.0.2
+      '@smithy/node-config-provider': 4.6.2
       '@smithy/property-provider': 4.5.2
       '@smithy/protocol-http': 5.1.0
       '@smithy/signature-v4': 5.7.6
@@ -4578,7 +4570,7 @@ snapshots:
   '@aws-sdk/ec2-metadata-service@3.777.0':
     dependencies:
       '@aws-sdk/types': 3.775.0
-      '@smithy/node-config-provider': 4.0.2
+      '@smithy/node-config-provider': 4.6.2
       '@smithy/node-http-handler': 4.14.2
       '@smithy/protocol-http': 5.1.0
       '@smithy/types': 4.21.0
@@ -4600,7 +4592,7 @@ snapshots:
     dependencies:
       '@aws-sdk/types': 3.775.0
       '@aws-sdk/util-arn-parser': 3.723.0
-      '@smithy/node-config-provider': 4.0.2
+      '@smithy/node-config-provider': 4.6.2
       '@smithy/protocol-http': 5.1.0
       '@smithy/types': 4.21.0
       '@smithy/util-config-provider': 4.0.0
@@ -4621,7 +4613,7 @@ snapshots:
       '@aws-sdk/core': 3.775.0
       '@aws-sdk/types': 3.775.0
       '@smithy/is-array-buffer': 4.0.0
-      '@smithy/node-config-provider': 4.0.2
+      '@smithy/node-config-provider': 4.6.2
       '@smithy/protocol-http': 5.1.0
       '@smithy/types': 4.21.0
       '@smithy/util-middleware': 4.0.2
@@ -4676,7 +4668,7 @@ snapshots:
       '@aws-sdk/types': 3.775.0
       '@aws-sdk/util-arn-parser': 3.723.0
       '@smithy/core': 3.43.3
-      '@smithy/node-config-provider': 4.0.2
+      '@smithy/node-config-provider': 4.6.2
       '@smithy/protocol-http': 5.1.0
       '@smithy/signature-v4': 5.7.6
       '@smithy/smithy-client': 4.15.2
@@ -4717,7 +4709,7 @@ snapshots:
       '@aws-sdk/util-endpoints': 3.775.0
       '@aws-sdk/util-user-agent-browser': 3.775.0
       '@aws-sdk/util-user-agent-node': 3.775.0
-      '@smithy/config-resolver': 4.1.0
+      '@smithy/config-resolver': 4.7.2
       '@smithy/core': 3.43.3
       '@smithy/fetch-http-handler': 5.8.1
       '@smithy/hash-node': 4.0.2
@@ -4727,7 +4719,7 @@ snapshots:
       '@smithy/middleware-retry': 4.1.0
       '@smithy/middleware-serde': 4.0.3
       '@smithy/middleware-stack': 4.0.2
-      '@smithy/node-config-provider': 4.0.2
+      '@smithy/node-config-provider': 4.6.2
       '@smithy/node-http-handler': 4.14.2
       '@smithy/protocol-http': 5.1.0
       '@smithy/smithy-client': 4.15.2
@@ -4760,7 +4752,7 @@ snapshots:
   '@aws-sdk/region-config-resolver@3.775.0':
     dependencies:
       '@aws-sdk/types': 3.775.0
-      '@smithy/node-config-provider': 4.0.2
+      '@smithy/node-config-provider': 4.6.2
       '@smithy/types': 4.21.0
       '@smithy/util-config-provider': 4.0.0
       '@smithy/util-middleware': 4.0.2
@@ -4838,7 +4830,7 @@ snapshots:
     dependencies:
       '@aws-sdk/middleware-user-agent': 3.775.0
       '@aws-sdk/types': 3.775.0
-      '@smithy/node-config-provider': 4.0.2
+      '@smithy/node-config-provider': 4.6.2
       '@smithy/types': 4.21.0
       tslib: 2.9.1
 
@@ -5684,14 +5676,6 @@ snapshots:
     dependencies:
       tslib: 2.9.1
 
-  '@smithy/config-resolver@4.1.0':
-    dependencies:
-      '@smithy/node-config-provider': 4.0.2
-      '@smithy/types': 4.21.0
-      '@smithy/util-config-provider': 4.0.0
-      '@smithy/util-middleware': 4.0.2
-      tslib: 2.9.1
-
   '@smithy/config-resolver@4.7.2':
     dependencies:
       '@smithy/core': 3.43.3
@@ -5796,7 +5780,7 @@ snapshots:
 
   '@smithy/middleware-retry@4.1.0':
     dependencies:
-      '@smithy/node-config-provider': 4.0.2
+      '@smithy/node-config-provider': 4.6.2
       '@smithy/protocol-http': 5.1.0
       '@smithy/service-error-classification': 4.0.2
       '@smithy/smithy-client': 4.15.2
@@ -5813,13 +5797,6 @@ snapshots:
 
   '@smithy/middleware-stack@4.0.2':
     dependencies:
-      '@smithy/types': 4.21.0
-      tslib: 2.9.1
-
-  '@smithy/node-config-provider@4.0.2':
-    dependencies:
-      '@smithy/property-provider': 4.5.2
-      '@smithy/shared-ini-file-loader': 4.7.2
       '@smithy/types': 4.21.0
       tslib: 2.9.1
 
@@ -5918,9 +5895,9 @@ snapshots:
 
   '@smithy/util-defaults-mode-node@4.0.8':
     dependencies:
-      '@smithy/config-resolver': 4.1.0
+      '@smithy/config-resolver': 4.7.2
       '@smithy/credential-provider-imds': 4.6.0
-      '@smithy/node-config-provider': 4.0.2
+      '@smithy/node-config-provider': 4.6.2
       '@smithy/property-provider': 4.5.2
       '@smithy/smithy-client': 4.15.2
       '@smithy/types': 4.21.0
@@ -5928,7 +5905,7 @@ snapshots:
 
   '@smithy/util-endpoints@3.0.2':
     dependencies:
-      '@smithy/node-config-provider': 4.0.2
+      '@smithy/node-config-provider': 4.6.2
       '@smithy/types': 4.21.0
       tslib: 2.9.1
 

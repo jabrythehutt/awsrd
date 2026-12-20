@@ -10,3 +10,4 @@ export * from "./toInstanceName";
 export * from "./defaultUsernames";
 export * from "./instanceTagName";
 export * from "./instanceTagValue";
+export * from "./listAvailableInstanceTypes";
