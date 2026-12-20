@@ -32,7 +32,6 @@ cjs_bundle(
     srcs = [
         "//:package",
     ],
-    minify = False,
     entry_point = "ssmProxyScript.js",
     output = "ssmProxyScript.cjs",
     deps = [
