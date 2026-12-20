@@ -54,49 +54,17 @@ def _session_manager_plugin_impl(ctx):
     if not ctx.path(binary).exists:
         fail("Session Manager plugin not found at %s" % binary)
 
-    ctx.symlink(
-        ctx.path(binary),
-        "session-manager-plugin",
-    )
-
-    ctx.file("executable.bzl", """
-def _native_binary_impl(ctx):
-    executable = ctx.actions.declare_file(ctx.label.name)
-
-    ctx.actions.symlink(
-        output = executable,
-        target_file = ctx.file.src,
-        is_executable = True,
-    )
-
-    return [DefaultInfo(
-        executable = executable,
-    )]
-
-native_binary = rule(
-    implementation = _native_binary_impl,
-    executable = True,
-    attrs = {
-        "src": attr.label(
-            mandatory = True,
-            allow_single_file = True,
-        ),
-    },
-)
-    """)
-
     ctx.file("BUILD.bazel", """
-load(":executable.bzl", "native_binary")
+load("@bazel_skylib//rules:native_binary.bzl", "native_binary")
 
 package(default_visibility = ["//visibility:public"])
 
-exports_files(["session-manager-plugin"])
-
 native_binary(
     name = "plugin",
-    src = "session-manager-plugin",
+    src = "%s",
+    out = "session-manager-plugin",
 )
-    """)
+    """ % binary)
 
 session_manager_plugin_repository = repository_rule(
     implementation = _session_manager_plugin_impl,
