@@ -10,21 +10,46 @@ def to_externals(external_libs):
         output.append(to_module_name(l))
     return output
 
-default_target = "es2022"
 
-def cjs_bundle(name, external_libs = [], format = "cjs", output = None, minify = True, sourcemap = None, sources_content = True, target = default_target, **kwargs):
-    output = output or name + ".cjs"
+_FORMATS = {
+    "cjs": struct(
+        config = "//bundle:cjs_config",
+        extension = ".cjs",
+    ),
+    "esm": struct(
+        config = "//bundle:esm_config",
+        extension = ".mjs",
+    ),
+}
+
+def bundle(
+        name,
+        format = "cjs",
+        external_libs = [],
+        output = None,
+        minify = True,
+        sourcemap = None,
+        sources_content = True,
+        target = "es2022",
+        **kwargs):
+    options = _FORMATS[format]
+
     esbuild(
         name = name,
         platform = "node",
-        config = "//bundle:build_config",
+        config = options.config,
         external = to_externals(external_libs),
         minify = minify,
         format = format,
-        output = output,
+        output = output or name + options.extension,
         sourcemap = sourcemap,
         sources_content = sources_content,
         target = target,
-        **kwargs,
+        **kwargs
     )
 
+def cjs_bundle(name, **kwargs):
+    bundle(name = name, format = "cjs", **kwargs)
+
+def esm_bundle(name, **kwargs):
+    bundle(name = name, format = "esm", **kwargs)

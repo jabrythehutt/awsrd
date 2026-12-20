@@ -4,7 +4,7 @@
   "displayName": "AWS Remote Development",
   "description": "Provision and connect to your AWS EC2 Instances with VS Code",
   "type": "module",
-  "main": "./extension.cjs",
+  "main": "./extension.mjs",
   "publisher": "jabrythehutt",
   "categories": [
     "Other"

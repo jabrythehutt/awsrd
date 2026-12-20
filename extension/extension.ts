@@ -41,7 +41,7 @@ export async function activate(context: ExtensionContext) {
 
   const propsResolver = new InstancePropsResolver(serviceFactory);
   const deployer = new Deployer(propsResolver, {
-    bundlePath: resolve(__dirname, process.env.STOPPER_BUNDLE_PATH as string),
+    bundlePath: resolve(import.meta.dirname, process.env.STOPPER_BUNDLE_PATH as string),
   });
   const deleteCommandProvider = new DeleteCommandProvider(
     instanceStore,
@@ -57,11 +57,11 @@ export async function activate(context: ExtensionContext) {
     awsContextResolver,
     {
       proxyScriptPath: resolve(
-        __dirname,
+        import.meta.dirname,
         process.env.PROXY_SCRIPT_PATH as string,
       ),
       sessionManagerPath: resolve(
-        __dirname,
+        import.meta.dirname,
         process.env.SESSION_MANAGER_PATH as string,
       ),
     },

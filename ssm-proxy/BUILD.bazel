@@ -1,5 +1,5 @@
 load("//:ts_project.bzl", "ts_project")
-load("//bundle:index.bzl", "cjs_bundle")
+load("//bundle:index.bzl", "esm_bundle")
 
 package(default_visibility = ["//visibility:public"])
 
@@ -27,13 +27,13 @@ ts_project(
     ],
 )
 
-cjs_bundle(
+esm_bundle(
     name = "script",
     srcs = [
         "//:package",
     ],
     entry_point = "ssmProxyScript.js",
-    output = "ssmProxyScript.cjs",
+    output = "ssmProxy.mjs",
     deps = [
         lib_name,
     ],

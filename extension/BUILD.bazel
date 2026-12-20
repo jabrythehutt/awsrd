@@ -2,7 +2,7 @@ load("@aspect_rules_js//js:defs.bzl", "js_run_binary")
 load("@bazel_lib//lib:copy_to_directory.bzl", "copy_to_directory")
 load("@npm//:@vscode/vsce/package_json.bzl", "bin")
 load("//:ts_project.bzl", "ts_project")
-load("//bundle:index.bzl", "cjs_bundle")
+load("//bundle:index.bzl", "esm_bundle")
 load("index.bzl", "to_package_args_choice")
 load("@aspect_rules_js//js:defs.bzl", "js_info_files")
 load("@bazel_lib//lib:directory_path.bzl", "directory_path")
@@ -43,7 +43,7 @@ external_libs = [
     "@aws/cloudformation-validate",
 ]
 
-cjs_bundle(
+esm_bundle(
     name = "extension_bundle",
     srcs = [
         "//:package",
@@ -60,7 +60,7 @@ cjs_bundle(
     external_libs = [
         "vscode",
     ] + external_libs,
-    output = "extension.cjs",
+    output = "extension.mjs",
     deps = [
         lib_name,
     ],

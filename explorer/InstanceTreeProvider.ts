@@ -66,7 +66,7 @@ export class InstanceTreeProvider implements TreeDataProvider<string> {
     type: DisplayMode,
     instanceStateName: InstanceStateName,
   ): Uri {
-    const mediaDir = join(__dirname, "media");
+    const mediaDir = join(import.meta.dirname, "media");
     const iconPrefix = "vm_";
     const iconPath = join(
       mediaDir,
