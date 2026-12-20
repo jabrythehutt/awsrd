@@ -167,13 +167,11 @@ export class OpenCommandProvider implements CommandProvider<string> {
           const uri = Uri.parse(
             this.toConnectionString({ hostName: instanceId, user, port: 22 }),
           );
-          const isDev = this.context.extensionMode === ExtensionMode.Development;
           await commands.executeCommand(
             'vscode.openFolder',
             uri,
             {
-              forceNewWindow: !isDev,
-              forceReuseWindow: isDev
+              forceNewWindow: true,
             }
           );
         }
