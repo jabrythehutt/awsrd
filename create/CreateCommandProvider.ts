@@ -42,7 +42,7 @@ export class CreateCommandProvider implements CommandProvider {
 
   protected async requestInstanceType(): Promise<string | undefined> {
     const instanceTypes = await toPromise(this.instanceTypes$);
-    return window.showQuickPick(instanceTypes.map(i => i.InstanceType!), {
+    return window.showQuickPick(instanceTypes.map(i => i.InstanceType ?? ""), {
       title: "Select an instance type",
     });
   }

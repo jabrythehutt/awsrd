@@ -5,6 +5,7 @@ load("//:ts_project.bzl", "ts_project")
 load("//bundle:index.bzl", "cjs_bundle")
 load("index.bzl", "to_package_args_choice")
 load("@aspect_rules_js//js:defs.bzl", "js_info_files")
+load("@bazel_lib//lib:directory_path.bzl", "directory_path")
 
 package(default_visibility = ["//visibility:public"])
 
@@ -54,7 +55,7 @@ cjs_bundle(
     entry_point = "extension.js",
     external_libs = [
         "vscode",
-        "@aws-cdk/toolkit-lib",
+        "@aws-cdk/aws-service-spec",
         "@aws/cloudformation-validate"
     ],
     output = "extension.cjs",
@@ -67,9 +68,15 @@ cjs_bundle(
 js_info_files(
     name = "node_modules",
     srcs = [
-        "//:node_modules/@aws-cdk/toolkit-lib",
-        "//:node_modules/@aws/cloudformation-validate"
+        "//:node_modules/@aws/cloudformation-validate",
+        "//:node_modules/@aws-cdk/aws-service-spec"
     ]
+)
+
+directory_path(
+    name = "bootstrap_template_src",
+    directory = "//:node_modules/@aws-cdk/toolkit-lib/dir",
+    path = "lib/api/bootstrap/bootstrap-template.yaml",
 )
 
 copy_to_directory(
@@ -83,11 +90,13 @@ copy_to_directory(
         "//media",
         "//tools/ssm:session-manager-plugin",
         "//ssm-proxy:script",
+        "bootstrap_template_src"
     ],
     exclude_srcs_packages = [],
     allow_overwrites = True,
     replace_prefixes = {
         "node_modules/.aspect_rules_js/*": "",
+        "**/node_modules/@aws-cdk/toolkit-lib": ""
     },
     include_srcs_packages = [
         "**",
