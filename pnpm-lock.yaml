@@ -56,9 +56,6 @@ importers:
       '@smithy/shared-ini-file-loader':
         specifier: 4.0.2
         version: 4.0.2
-      '@smithy/undici-http-handler':
-        specifier: ^3
-        version: 3.2.5(undici@8.14.1)
       '@types/aws-lambda':
         specifier: 8.10.165
         version: 8.10.165
@@ -1035,12 +1032,6 @@ packages:
   '@smithy/types@4.21.0':
     resolution: {integrity: sha512-4zXqqxCPZFUQ5ByaqaCrMCiaKo2aJ7df05sVEy+hdWMtDzNXIkPoy8S0ZpgYZSrBAii/3YtLAAkfq92lNeEd0g==}
     engines: {node: '>=18.0.0'}
-
-  '@smithy/undici-http-handler@3.2.5':
-    resolution: {integrity: sha512-5ygbQ64XV1HhdHJxgJmwKRqHbbimVVGnoGVjeDO9yrt7CrqZoqpzlwnRo2leESrXqce2lsFOEfwxil3RMQSzaA==}
-    engines: {node: '>=20.18.1'}
-    peerDependencies:
-      undici: '>=7.30.1'
 
   '@smithy/util-retry@4.6.2':
     resolution: {integrity: sha512-q6MXFNu+W4ZCNdNKutzDLP/Hzumd1FU9CQX++P/7ylanYIYiGhgZwSzwZWAw+G1RNcfY+RBYv61XcGlSYhj+BA==}
@@ -2881,10 +2872,6 @@ packages:
   undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
-  undici@8.14.1:
-    resolution: {integrity: sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==}
-    engines: {node: '>=22.19.0'}
-
   universalify@2.0.1:
     resolution: {integrity: sha512-gptHNQghINnc/vTGIk0SOFGFNXw7JVrlRUtConJRlvaw6DuX0wO5Jeko9sWrMBhh+PsYAZ7oXAiOnf/UKogyiw==}
     engines: {node: '>= 10.0.0'}
@@ -4352,13 +4339,6 @@ snapshots:
   '@smithy/types@4.21.0':
     dependencies:
       tslib: 2.9.1
-
-  '@smithy/undici-http-handler@3.2.5(undici@8.14.1)':
-    dependencies:
-      '@smithy/core': 3.43.3
-      '@smithy/types': 4.21.0
-      tslib: 2.9.1
-      undici: 8.14.1
 
   '@smithy/util-retry@4.6.2':
     dependencies:
@@ -6282,8 +6262,6 @@ snapshots:
   underscore@1.13.8: {}
 
   undici-types@8.9.0: {}
-
-  undici@8.14.1: {}
 
   universalify@2.0.1: {}
 

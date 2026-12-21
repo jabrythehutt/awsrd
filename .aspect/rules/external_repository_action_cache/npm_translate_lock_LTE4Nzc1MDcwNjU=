@@ -2,6 +2,6 @@
 # Input hashes for repository rule npm_translate_lock(name = "npm", pnpm_lock = "@@//:pnpm-lock.yaml").
 # This file should be checked into version control along with the pnpm-lock.yaml file.
 .npmrc=664934919
-package.json=1791384677
+package.json=1735790623
 patches/@vscode__vsce.patch=379094522
-pnpm-lock.yaml=487683984
+pnpm-lock.yaml=-350684440

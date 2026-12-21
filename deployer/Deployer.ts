@@ -19,7 +19,7 @@ export class Deployer {
   constructor(
     private propsResolver: InstancePropsResolver,
     private stopperProps: LambdaProps,
-  ) {}
+  ) { }
 
   destroy(request: StackRequest): Observable<IoMessage<unknown>> {
     return new Observable((subscriber) => {
@@ -47,8 +47,9 @@ export class Deployer {
           return msg.defaultResponse;
         },
       },
+
       sdkConfig: {
-        baseCredentials: BaseCredentials.awsCliCompatible({ profile })
+        baseCredentials: BaseCredentials.awsCliCompatible({ profile }),
       },
     });
     const cx = await cdk.fromAssemblyBuilder(() => this.toAssemply(request));

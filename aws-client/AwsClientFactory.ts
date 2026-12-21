@@ -2,9 +2,6 @@ import { Observable, combineLatest, map } from "rxjs";
 import type { AwsCredentialIdentityProvider } from "@aws-sdk/types";
 import { toPromise } from "../rxjs";
 import { AwsClientConstructor } from "./AwsClientConstructor";
-import { UndiciHttpHandler } from "@smithy/undici-http-handler";
-
-
 
 export class AwsClientFactory {
   constructor(
@@ -21,7 +18,7 @@ export class AwsClientFactory {
     ]).pipe(
       map(
         ([credentials, region]) =>
-          new clientConstructor({ credentials, region, requestHandler: new UndiciHttpHandler() }),
+          new clientConstructor({ credentials, region }),
       ),
     );
   }

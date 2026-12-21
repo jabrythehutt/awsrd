@@ -33,7 +33,6 @@
     "aws-cdk-lib": "^2",
     "constructs": "^10",
     "@smithy/core": "^3",
-    "@smithy/undici-http-handler": "^3",
     "@aws-cdk/aws-service-spec": "^0",
     "@aws-sdk/client-cloudformation": "^3",
     "@aws-sdk/client-ec2": "^3",
