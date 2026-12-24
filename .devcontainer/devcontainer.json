@@ -20,7 +20,7 @@
   // "forwardPorts": [],
 
   // Use 'postCreateCommand' to run commands after the container is created.
-  "postCreateCommand": "cd /tmp && curl -fsSL https://install.aspect.build | bash",
+  "postCreateCommand": "",
   "postStartCommand": "git config core.hooksPath githooks"
   // Configure tool-specific properties.
   // "customizations": {},
