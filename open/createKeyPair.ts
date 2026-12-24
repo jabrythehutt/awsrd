@@ -1,7 +1,7 @@
-import { KeyPairSyncResult, generateKeyPairSync } from "node:crypto";
+import { generateKeyPairSync } from "node:crypto";
 import sshpk from "sshpk";
 
-export function createKeyPair(): KeyPairSyncResult<string, string> {
+export function createKeyPair() {
   const { privateKey, publicKey } = generateKeyPairSync("rsa", {
     modulusLength: 4096,
     publicKeyEncoding: {

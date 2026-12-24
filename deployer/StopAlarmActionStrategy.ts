@@ -1,9 +1,6 @@
 import { SnsAction } from "aws-cdk-lib/aws-cloudwatch-actions";
 import { Topic } from "aws-cdk-lib/aws-sns";
-import {
-  AlarmActionStrategyProps,
-  IAlarmActionStrategy,
-} from "cdk-monitoring-constructs";
+import { AlarmActionStrategyProps, IAlarmActionStrategy } from "cdk-monitoring-constructs";
 
 export class StopAlarmActionStrategy implements IAlarmActionStrategy {
   constructor(private topic: Topic) {}

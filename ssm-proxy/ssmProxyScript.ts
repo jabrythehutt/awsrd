@@ -1,14 +1,10 @@
 import yargs from "yargs";
 import { of } from "rxjs";
 import { EC2InstanceConnectClient } from "@aws-sdk/client-ec2-instance-connect";
-import { readFile } from "fs/promises";
+import { readFile } from "node:fs/promises";
 import { hideBin } from "yargs/helpers";
 import { PingStatus } from "@aws-sdk/client-ssm";
-import {
-  defaultPollPeriod,
-  InstanceStarter,
-  InstanceStateResolver,
-} from "../ec2";
+import { defaultPollPeriod, InstanceStarter, InstanceStateResolver } from "../ec2";
 import { AwsClientFactory, createCredentialStore } from "../aws-client";
 import { KeyAuthoriser, SessionStarter, SsmProxyScriptArg } from "../session";
 
@@ -33,20 +29,12 @@ async function run() {
   const profile = args.profile;
   const credentialsStore = createCredentialStore(of(profile));
   const serviceFactory = new AwsClientFactory(credentialsStore, of(region));
-  const instanceConnectClient = await serviceFactory.createAwsClientPromise(
-    EC2InstanceConnectClient,
-  );
+  const instanceConnectClient =
+    await serviceFactory.createAwsClientPromise(EC2InstanceConnectClient);
   const stateResolver = new InstanceStateResolver(serviceFactory);
   const keyAuthoriser = new KeyAuthoriser(instanceConnectClient);
-  const sessionStarter = new SessionStarter(
-    serviceFactory,
-    args.sessionManagerBinPath,
-  );
-  const starter = new InstanceStarter(
-    serviceFactory,
-    stateResolver,
-    args.pollPeriod,
-  );
+  const sessionStarter = new SessionStarter(serviceFactory, args.sessionManagerBinPath);
+  const starter = new InstanceStarter(serviceFactory, stateResolver, args.pollPeriod);
   await starter.startInstance(args.instanceId);
   // eslint-disable-next-line @typescript-eslint/no-unused-vars, no-empty
   for await (const _ of starter.waitForState(args.instanceId, "running")) {

@@ -1,14 +1,12 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "lib": ["ES2022", "DOM"],
+    "lib": ["ES2023", "DOM"],
     "declaration": true,
     "importHelpers": true,
     "skipLibCheck": true,
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
-    "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
     "strict": true,
     "forceConsistentCasingInFileNames": true,
     "noFallthroughCasesInSwitch": true,
@@ -16,7 +14,9 @@
     "resolveJsonModule": true,
     "moduleResolution": "bundler",
     "sourceMap": true,
-    "inlineSources": true
+    "inlineSources": true,
+    "types": ["node", "jest"]
   },
+
   "exclude": ["dist", "bazel-*", "node_modules"]
 }

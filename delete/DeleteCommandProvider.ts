@@ -29,8 +29,7 @@ export class DeleteCommandProvider implements CommandProvider<string> {
           cancellable: false,
         },
         async (progress) => {
-          const request =
-            await this.instanceDeleter.toDeleteRequest(instanceId);
+          const request = await this.instanceDeleter.toDeleteRequest(instanceId);
           const messages = this.deployer.destroy(request);
           await lastValueFrom(
             messages.pipe(

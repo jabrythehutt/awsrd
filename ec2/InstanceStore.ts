@@ -1,9 +1,4 @@
-import {
-  DescribeInstancesCommandOutput,
-  EC2Client,
-  Instance,
-  paginateDescribeInstances,
-} from "@aws-sdk/client-ec2";
+import { EC2Client, Instance, paginateDescribeInstances } from "@aws-sdk/client-ec2";
 import {
   Observable,
   ReplaySubject,
@@ -11,15 +6,17 @@ import {
   combineLatest,
   distinctUntilChanged,
   filter,
+  from,
   map,
+  mergeMap,
   pairwise,
-  shareReplay,
   switchMap,
+  toArray,
 } from "rxjs";
 import { AwsClientFactory } from "../aws-client";
-import { toPromise } from "../rxjs";
-import flatten from "lodash/flatten";
+import { shareLast, toPromise } from "../rxjs";
 import isEqual from "lodash/isEqual";
+import { toInstanceId } from "./toInstanceId";
 
 export class InstanceStore {
   public readonly changes: Observable<string[]>;
@@ -30,59 +27,37 @@ export class InstanceStore {
   constructor(clientFactory: AwsClientFactory) {
     this.ec2Client = clientFactory.createAwsClient(EC2Client);
     this.instances = combineLatest([this.ec2Client, this.refreshSubject]).pipe(
-      switchMap(([client]) => this.listAll(client)),
-      shareReplay(1),
+      switchMap(([client]) =>
+        from(paginateDescribeInstances({ client }, {})).pipe(
+          mergeMap((items) => items.Reservations ?? []),
+          mergeMap((r) => r.Instances ?? []),
+          toArray(),
+        ),
+      ),
+      shareLast(),
     );
-    const toInstanceId = (instance: Instance) => instance.InstanceId as string;
 
     this.instanceIds = this.instances.pipe(
       map((instances) => instances.map(toInstanceId)),
-      map((instanceIds) => instanceIds.sort()),
+      map((instanceIds) => instanceIds.toSorted()),
       distinctUntilChanged(isEqual),
+      shareLast(),
     );
     this.changes = this.instances.pipe(
       map((instances) =>
-        instances.sort((i1, i2) =>
-          toInstanceId(i1).localeCompare(toInstanceId(i2)),
-        ),
+        instances.toSorted((i1, i2) => toInstanceId(i1).localeCompare(toInstanceId(i2))),
       ),
       pairwise(),
       filter(([previous, current]) =>
         isEqual(previous.map(toInstanceId), current.map(toInstanceId)),
       ),
       map(([previous, current]) =>
-        current.filter(
-          (instance, index) => !isEqual(instance, previous[index]),
-        ),
+        current.filter((instance, index) => !isEqual(instance, previous[index])),
       ),
       map((instances) => instances.map(toInstanceId)),
       filter((changes) => changes.length > 0),
     );
     this.refresh();
-  }
-
-  protected async listAll(client: EC2Client): Promise<Instance[]> {
-    const instances: Instance[] = [];
-    try {
-      for await (const response of paginateDescribeInstances({ client }, {})) {
-        instances.push(...this.toInstances(response));
-      }
-    } catch (err) {
-      if (
-        !["UnauthorizedOperation", "AuthFailure"].includes((err as Error).name)
-      ) {
-        console.error(err);
-        throw err;
-      }
-    }
-
-    return instances;
-  }
-
-  protected toInstances(response: DescribeInstancesCommandOutput): Instance[] {
-    return flatten(
-      response.Reservations?.map((r) => r.Instances) as Instance[][],
-    );
   }
 
   async describe(instanceId: string): Promise<Instance | undefined> {

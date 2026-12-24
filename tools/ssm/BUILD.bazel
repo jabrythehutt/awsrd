@@ -1,0 +1,27 @@
+package(default_visibility = ["//visibility:public"])
+
+[
+    config_setting(
+        name = name,
+        constraint_values = [
+            "@platforms//os:" + os,
+            "@platforms//cpu:" + cpu,
+        ],
+    )
+    for name, os, cpu in [
+        ("linux_amd64", "linux", "x86_64"),
+        ("linux_arm64", "linux", "aarch64"),
+        ("darwin_amd64", "macos", "x86_64"),
+        ("darwin_arm64", "macos", "aarch64"),
+    ]
+]
+
+alias(
+    name = "session-manager-plugin",
+    actual = select({
+        ":linux_amd64": "@ssm_linux_amd64//:plugin",
+        ":linux_arm64": "@ssm_linux_arm64//:plugin",
+        ":darwin_amd64": "@ssm_darwin_amd64//:plugin",
+        ":darwin_arm64": "@ssm_darwin_arm64//:plugin",
+    }),
+)

@@ -12,9 +12,7 @@ export class ProfileCommandProvider implements CommandProvider {
     });
 
     if (profile) {
-      await workspace
-        .getConfiguration()
-        .update(configPath, profile, ConfigurationTarget.Global);
+      await workspace.getConfiguration().update(configPath, profile, ConfigurationTarget.Global);
       await commands.executeCommand(CommandName.refresh);
     }
   }

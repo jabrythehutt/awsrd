@@ -1,92 +1,73 @@
 {
   "name": "awsrd",
-  "version": "0.0.0-PLACEHOLDER",
   "displayName": "AWS Remote Development",
+  "version": "0.0.0-PLACEHOLDER",
   "description": "Provision and connect to your AWS EC2 Instances with VS Code",
-  "type": "module",
-  "main": "./extension.cjs",
-  "publisher": "jabrythehutt",
   "categories": [
     "Other"
   ],
-  "icon": "media/ec2.png",
   "keywords": [
     "AWS",
     "EC2",
     "Remote SSH",
     "SSM"
   ],
-  "repository": {
-    "type": "github",
-    "url": "https://github.com/jabrythehutt/awsrd"
-  },
+  "license": "MIT",
   "author": {
     "name": "Daniel Jabry",
     "email": "djabry@gmail.com"
   },
-  "license": "MIT",
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/jabrythehutt/awsrd"
+  },
+  "publisher": "jabrythehutt",
+  "type": "module",
+  "main": "./extension.mjs",
   "dependencies": {
-    "@aws-cdk/toolkit-lib": "0.1.7"
+    "@aws-cdk/toolkit-lib": "^1",
+    "@aws/cloudformation-validate": "^1"
   },
   "devDependencies": {
-    "@aws-sdk/client-ec2": "3.775.0",
-    "@aws-sdk/client-ssm": "3.775.0",
-    "@aws-sdk/types": "3.775.0",
-    "@smithy/smithy-client": "4.2.0",
-    "@aws-sdk/client-sts": "3.775.0",
-    "@aws-sdk/region-config-resolver": "3.775.0",
-    "@aws-sdk/client-ec2-instance-connect": "3.775.0",
-    "@aws-sdk/credential-providers": "3.775.0",
+    "@aws-cdk/aws-service-spec": "^0",
+    "@aws-sdk/client-cloudformation": "^3",
+    "@aws-sdk/client-ec2": "^3",
+    "@aws-sdk/client-ec2-instance-connect": "^3",
+    "@aws-sdk/client-ssm": "^3",
+    "@aws-sdk/client-sts": "^3",
+    "@aws-sdk/credential-providers": "^3",
+    "@aws-sdk/types": "^3",
+    "@aws-sdk/xml-builder": "^3",
+    "@smithy/core": "^3",
     "@smithy/shared-ini-file-loader": "4.0.2",
-    "aws-cdk-lib": "2.186.0",
-    "cdk-monitoring-constructs": "9.5.0",
-    "constructs": "10.4.2",
-    "lodash": "4.17.21",
-    "sshpk": "1.18.0",
-    "yargs": "17.7.2",
-    "tslib": "2.8.1",
-    "rxjs": "7.8.2",
-    "validator": "13.15.0",
-    "aws-cdk": "2.1006.0",
-    "@types/aws-lambda": "8.10.148",
-    "@types/validator": "13.12.3",
-    "@types/lodash": "4.17.16",
+    "@types/aws-lambda": "8.10.165",
+    "@types/jest": "30.0.0",
+    "@types/lodash": "4.17.28",
+    "@types/node": "26.6.12",
+    "@types/sshpk": "1.17.5",
+    "@types/validator": "13.15.11",
     "@types/vscode": "1.98.0",
-    "@types/node": "22.13.13",
-    "@types/sshpk": "1.17.4",
-    "@types/yargs": "17.0.33",
-    "@types/jest": "29.5.14",
-    "typescript": "5.6.2",
-    "jest": "29.7.0",
-    "jest-cli": "29.7.0",
-    "jest-junit": "16.0.0",
-    "@vscode/vsce": "3.3.2",
-    "@swc/helpers": "0.5.15",
-    "prettier": "3.5.3",
-    "tsconfig-to-swcconfig": "2.8.1",
-    "@eslint/js": "9.23.0",
-    "typescript-eslint": "8.28.0",
-    "eslint": "9.23.0"
+    "@types/yargs": "17.0.35",
+    "@vscode/vsce": "4.1.1",
+    "aws-cdk": "^2",
+    "aws-cdk-lib": "^2",
+    "cdk-monitoring-constructs": "11.0.0",
+    "constructs": "^10",
+    "jest": "30.5.2",
+    "jest-cli": "30.5.2",
+    "jest-junit": "17.0.0",
+    "lodash": "4.18.1",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "prettier": "3.10.3",
+    "rxjs": "7.8.2",
+    "sshpk": "1.18.0",
+    "tslib": "2.9.1",
+    "typescript": "7.0.2",
+    "validator": "13.15.35",
+    "yargs": "18.2.1"
   },
-  "extensionDependencies": [
-    "ms-vscode-remote.remote-ssh"
-  ],
-  "engines": {
-    "vscode": "^1.98.0"
-  },
-  "badges": [
-    {
-      "description": "Maintainability",
-      "href": "https://codeclimate.com/github/jabrythehutt/awsrd/maintainability",
-      "url": "https://api.codeclimate.com/v1/badges/53f17e26baec16b7dd69/maintainability"
-    },
-    {
-      "description": "Build",
-      "url": "https://github.com/jabrythehutt/awsrd/actions/workflows/main.yml/badge.svg",
-      "href": "https://github.com/jabrythehutt/awsrd/actions?query=branch%3Amain"
-    }
-  ],
-  "activationEvents": [],
   "contributes": {
     "configuration": {
       "title": "EC2",
@@ -268,10 +249,30 @@
       ]
     }
   },
+  "activationEvents": [],
+  "extensionDependencies": [
+    "ms-vscode-remote.remote-ssh"
+  ],
+  "icon": "media/ec2.png",
+  "badges": [
+    {
+      "description": "Maintainability",
+      "href": "https://codeclimate.com/github/jabrythehutt/awsrd/maintainability",
+      "url": "https://api.codeclimate.com/v1/badges/53f17e26baec16b7dd69/maintainability"
+    },
+    {
+      "description": "Build",
+      "url": "https://github.com/jabrythehutt/awsrd/actions/workflows/main.yml/badge.svg",
+      "href": "https://github.com/jabrythehutt/awsrd/actions?query=branch%3Amain"
+    }
+  ],
+  "engines": {
+    "vscode": "^1.100.0"
+  },
   "pnpm": {
     "onlyBuiltDependencies": [],
     "patchedDependencies": {
-      "@vscode/vsce@3.3.2": "patches/@vscode__vsce.patch"
+      "@vscode/vsce": "patches/@vscode__vsce.patch"
     }
   }
 }

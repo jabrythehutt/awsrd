@@ -5,8 +5,7 @@ import { InstanceStarter, InstanceStore, toInstanceLabel } from "../ec2";
 
 export class InstanceStateCommandProvider<
   T extends CommandSuffix.Start | CommandSuffix.Stop,
-> implements CommandProvider<string>
-{
+> implements CommandProvider<string> {
   constructor(
     private commandSuffix: T,
     private instanceStore: InstanceStore,
@@ -20,9 +19,7 @@ export class InstanceStateCommandProvider<
   async execute(instanceId: string): Promise<void> {
     const instance = await this.instanceStore.describe(instanceId);
     const label = toInstanceLabel(instance as Instance);
-    const title = `${
-      this.targetState === "running" ? "Starting" : "Stopping"
-    } ${label}`;
+    const title = `${this.targetState === "running" ? "Starting" : "Stopping"} ${label}`;
     await window.withProgress(
       {
         location: ProgressLocation.Notification,
@@ -30,15 +27,9 @@ export class InstanceStateCommandProvider<
         cancellable: true,
       },
       async (progress, token) => {
-        await this.instanceStarter.requestInstanceState(
-          instanceId,
-          this.targetState,
-        );
+        await this.instanceStarter.requestInstanceState(instanceId, this.targetState);
         this.instanceStore.refresh();
-        for await (const state of this.instanceStarter.waitForState(
-          instanceId,
-          this.targetState,
-        )) {
+        for await (const state of this.instanceStarter.waitForState(instanceId, this.targetState)) {
           progress.report({ message: state });
           if (token.isCancellationRequested) {
             break;

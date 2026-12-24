@@ -1,13 +1,6 @@
-import {
-  EC2Client,
-  EC2ServiceException,
-  StopInstancesCommand,
-} from "@aws-sdk/client-ec2";
+import { EC2Client, EC2ServiceException, StopInstancesCommand } from "@aws-sdk/client-ec2";
 
-export async function stopInstance(
-  client: EC2Client,
-  instanceId: string,
-): Promise<void> {
+export async function stopInstance(client: EC2Client, instanceId: string): Promise<void> {
   const request = {
     InstanceIds: [instanceId],
   };
@@ -19,10 +12,7 @@ export async function stopInstance(
       }),
     );
   } catch (err) {
-    if (
-      (err as EC2ServiceException).name ===
-      "UnsupportedHibernationConfiguration"
-    ) {
+    if ((err as EC2ServiceException).name === "UnsupportedHibernationConfiguration") {
       await client.send(new StopInstancesCommand(request));
     } else {
       throw err;

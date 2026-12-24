@@ -24,12 +24,7 @@ import { Duration } from "aws-cdk-lib";
 import { Construct } from "constructs";
 import { StackArg } from "../command";
 import { AwsClientFactory } from "../aws-client";
-import {
-  IRole,
-  ManagedPolicy,
-  Role,
-  ServicePrincipal,
-} from "aws-cdk-lib/aws-iam";
+import { IRole, ManagedPolicy, Role, ServicePrincipal } from "aws-cdk-lib/aws-iam";
 
 export class InstancePropsResolver {
   defaultInit = CloudFormationInit.fromElements(
@@ -51,13 +46,9 @@ export class InstancePropsResolver {
     request: Record<StackArg, string | undefined>,
     construct: Construct,
   ): Promise<VscInstanceProps> {
-    const image = request.imageId
-      ? await this.describeImage(request.imageId)
-      : undefined;
+    const image = request.imageId ? await this.describeImage(request.imageId) : undefined;
     const deviceName = (
-      request.imageId
-        ? this.toFirstStorageDeviceName(image as Image)
-        : this.defaultBlockDeviceName
+      request.imageId ? this.toFirstStorageDeviceName(image as Image) : this.defaultBlockDeviceName
     ) as string;
     const instanceType = new InstanceType(request.instanceType as string);
     const machineImage = (
@@ -66,9 +57,7 @@ export class InstancePropsResolver {
         : this.toDefaultMachineImage(instanceType)
     ) as IMachineImage;
     const init = request.imageId ? undefined : this.defaultInit;
-    const initOptions = request.imageId
-      ? undefined
-      : { timeout: Duration.minutes(30) };
+    const initOptions = request.imageId ? undefined : { timeout: Duration.minutes(30) };
     const rootVolumeSizeGb = parseInt(request.rootVolumeSizeGb as string);
     const vpc = Vpc.fromLookup(construct, "VPC", {
       isDefault: true,
@@ -102,9 +91,7 @@ export class InstancePropsResolver {
         InstanceTypes: [instanceTypeString],
       }),
     );
-    const instanceInfo = response.InstanceTypes?.find(
-      (i) => i.InstanceType === instanceTypeString,
-    );
+    const instanceInfo = response.InstanceTypes?.find((i) => i.InstanceType === instanceTypeString);
     return !!instanceInfo?.HibernationSupported;
   }
 
@@ -114,15 +101,13 @@ export class InstancePropsResolver {
       roleName,
       assumedBy: new ServicePrincipal("ec2.amazonaws.com"),
     });
-    role.addManagedPolicy(
-      ManagedPolicy.fromAwsManagedPolicyName("AmazonSSMManagedInstanceCore"),
-    );
+    role.addManagedPolicy(ManagedPolicy.fromAwsManagedPolicyName("AmazonSSMManagedInstanceCore"));
     return role;
   }
 
   toDefaultMachineImage(instanceType: InstanceType): MachineImage {
     return MachineImage.fromSsmParameter(
-      `/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-6.1-${instanceType.architecture}`,
+      `/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-${instanceType.architecture}`,
       {
         os: OperatingSystemType.LINUX,
       },
@@ -130,8 +115,7 @@ export class InstancePropsResolver {
   }
 
   async describeImage(imageId: string): Promise<Image | undefined> {
-    const ec2Client =
-      await this.clientFactory.createAwsClientPromise(EC2Client);
+    const ec2Client = await this.clientFactory.createAwsClientPromise(EC2Client);
     const response = await ec2Client.send(
       new DescribeImagesCommand({
         ImageIds: [imageId],
@@ -141,8 +125,7 @@ export class InstancePropsResolver {
   }
 
   async toMachineImage(image: Image): Promise<MachineImage> {
-    const ec2Client =
-      await this.clientFactory.createAwsClientPromise(EC2Client);
+    const ec2Client = await this.clientFactory.createAwsClientPromise(EC2Client);
     const region = await ec2Client.config.region();
     const amiMap = {
       [region]: image.ImageId as string,

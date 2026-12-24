@@ -8,12 +8,8 @@ export class AwsContextResolver {
 
   constructor(private clientFactory: AwsClientFactory) {
     const stsClient = this.clientFactory.createAwsClient(STSClient);
-    this.region$ = stsClient.pipe(
-      switchMap((client) => client.config.region()),
-    );
-    this.account$ = stsClient.pipe(
-      switchMap((client) => this.toAccount(client)),
-    );
+    this.region$ = stsClient.pipe(switchMap((client) => client.config.region()));
+    this.account$ = stsClient.pipe(switchMap((client) => this.toAccount(client)));
   }
 
   protected async toAccount(client: STSClient): Promise<string> {

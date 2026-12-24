@@ -1,10 +1,17 @@
-load("@aspect_bazel_lib//lib:copy_to_bin.bzl", "copy_to_bin")
+load("@bazel_lib//lib:copy_to_bin.bzl", "copy_to_bin")
 
 package(default_visibility = ["//visibility:public"])
 
 copy_to_bin(
-    name = "build_config",
+    name = "cjs_config",
     srcs = [
-        "buildConfig.mjs",
+        "cjsConfig.mjs",
+    ],
+)
+
+copy_to_bin(
+    name = "esm_config",
+    srcs = [
+        "esmConfig.mjs",
     ],
 )

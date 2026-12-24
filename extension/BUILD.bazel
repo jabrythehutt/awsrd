@@ -1,9 +1,10 @@
-load("@aspect_bazel_lib//lib:copy_to_directory.bzl", "copy_to_directory")
-load("@aspect_rules_js//js:defs.bzl", "js_run_binary")
+load("@aspect_rules_js//js:defs.bzl", "js_info_files", "js_run_binary")
+load("@bazel_lib//lib:copy_to_directory.bzl", "copy_to_directory")
+load("@bazel_lib//lib:directory_path.bzl", "directory_path")
 load("@npm//:@vscode/vsce/package_json.bzl", "bin")
 load("//:ts_project.bzl", "ts_project")
-load("//bundle:index.bzl", "cjs_bundle")
-load("index.bzl", "to_install_commands", "to_package_args_choice")
+load("//bundle:index.bzl", "esm_bundle")
+load("index.bzl", "to_package_args_choice")
 
 package(default_visibility = ["//visibility:public"])
 
@@ -19,9 +20,9 @@ ts_project(
     ) + ["//:package"],
     deps = [
         "//:node_modules/@aws-sdk/client-ec2",
-        "//:node_modules/@types/node",
         "//:node_modules/@types/vscode",
         "//aws-client",
+        "//aws-profile",
         "//command",
         "//create",
         "//delete",
@@ -29,7 +30,6 @@ ts_project(
         "//ec2",
         "//explorer",
         "//open",
-        "//profile",
         "//refresh",
         "//region",
         "//rxjs",
@@ -37,43 +37,37 @@ ts_project(
     ],
 )
 
-# Install node modules for use on external system based on: https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/aws-lambda-nodejs/lib/package-manager.ts
-js_run_binary(
-    name = "node_modules",
-    srcs = [
-        "//:package",
-        "//:patches",
-        "//:pnpm_lock",
-    ],
-    args = select(to_install_commands(package_name() + "/node_modules")),
-    out_dirs = [
-        "node_modules",
-    ],
-    tool = "@pnpm",
-)
+external_libs = [
+    "@aws-cdk/toolkit-lib",
+    "@aws/cloudformation-validate",
+]
 
-cjs_bundle(
+esm_bundle(
     name = "extension_bundle",
     srcs = [
         "//:package",
         "//deployer:stopper_bundle",
-        "//session-manager:bin",
         "//ssm-proxy:script",
+        "//tools/ssm:session-manager-plugin",
     ],
     define = {
         "process.env.PROXY_SCRIPT_PATH": '"$(rootpath //ssm-proxy:script)"',
-        "process.env.SESSION_MANAGER_PATH": '"$(rootpath //session-manager:bin)"',
+        "process.env.SESSION_MANAGER_PATH": '"session-manager-plugin"',
         "process.env.STOPPER_BUNDLE_PATH": '"$(rootpath //deployer:stopper_bundle)"',
     },
     entry_point = "extension.js",
     external_libs = [
         "vscode",
-        "@aws-cdk/toolkit-lib",
-    ],
-    output = "extension.cjs",
+    ] + external_libs,
+    output = "extension.mjs",
     deps = [
         lib_name,
     ],
+)
+
+js_info_files(
+    name = "node_modules",
+    srcs = ["//:node_modules/" + dep for dep in external_libs],
 )
 
 copy_to_directory(
@@ -85,13 +79,20 @@ copy_to_directory(
         "//:package",
         "//deployer:stopper_bundle",
         "//media",
-        "//session-manager:bin",
         "//ssm-proxy:script",
+        "//tools/ssm:session-manager-plugin",
     ],
+    allow_overwrites = True,
     exclude_srcs_packages = [],
+    include_external_repositories = [
+        "**",
+    ],
     include_srcs_packages = [
         "**",
     ],
+    replace_prefixes = {
+        "node_modules/.aspect_rules_js/*": "",
+    },
 )
 
 package_file = "package.vsix"
@@ -121,6 +122,7 @@ bin.vsce_binary(
     name = "publish",
     args = [
         "publish",
+        "--oidc",
         "--no-git-tag-version",
         "--no-update-package-json",
         "--packagePath",

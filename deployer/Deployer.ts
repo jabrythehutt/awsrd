@@ -1,4 +1,5 @@
 import {
+  BaseCredentials,
   BootstrapEnvironments,
   ICloudAssemblySource,
   IoMessage,
@@ -46,25 +47,23 @@ export class Deployer {
           return msg.defaultResponse;
         },
       },
+
       sdkConfig: {
-        profile,
+        baseCredentials: BaseCredentials.awsCliCompatible({ profile }),
       },
     });
     const cx = await cdk.fromAssemblyBuilder(() => this.toAssemply(request));
     return [cdk, cx];
   }
 
-  async executeOperation(
+  async executeOperation<T>(
     request: StackRequest,
     subscriber: Subscriber<IoMessage<unknown>>,
-    operation: (cdk: Toolkit, cx: ICloudAssemblySource) => Promise<void>,
+    operation: (cdk: Toolkit, cx: ICloudAssemblySource) => Promise<T>,
   ): Promise<void> {
     try {
       const [cdk, cx] = await this.toAssemblySource(request, subscriber);
-      await cdk.bootstrap(
-        BootstrapEnvironments.fromCloudAssemblySource(cx),
-        {},
-      );
+      await cdk.bootstrap(BootstrapEnvironments.fromCloudAssemblySource(cx), {});
       await operation(cdk, cx);
       subscriber.complete();
     } catch (err) {
@@ -79,10 +78,11 @@ export class Deployer {
   }
 
   async toAssemply(request: StackRequest): Promise<ICloudAssembly> {
-    return (await this.createApp(request)).synth();
+    const [app] = await this.createApp(request);
+    return app.synth();
   }
 
-  async createApp(request: StackRequest): Promise<App> {
+  async createApp(request: StackRequest): Promise<[App, CfnOutput[]]> {
     const app = new App();
     const { region, account } = request;
     const stack = new Stack(app, request.props.stackName, {
@@ -99,9 +99,11 @@ export class Deployer {
       ...props,
       lambdaProps: this.stopperProps,
     });
-    new CfnOutput(stack, "InstanceIdOutput", {
-      value: ec2.instance.instanceId,
-    });
-    return app;
+    const outputs = [
+      new CfnOutput(stack, "InstanceIdOutput", {
+        value: ec2.instance.instanceId,
+      }),
+    ];
+    return [app, outputs];
   }
 }

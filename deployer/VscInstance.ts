@@ -1,8 +1,5 @@
 import { Construct } from "constructs";
-import {
-  ComparisonOperator,
-  TreatMissingData,
-} from "aws-cdk-lib/aws-cloudwatch";
+import { ComparisonOperator, TreatMissingData } from "aws-cdk-lib/aws-cloudwatch";
 import { Instance } from "aws-cdk-lib/aws-ec2";
 import { VscInstanceProps } from "./VscInstanceProps";
 import { MetricStatistic, MonitoringFacade } from "cdk-monitoring-constructs";
@@ -31,17 +28,13 @@ export class VscInstance extends Construct {
       displayName: `Inactivity topic for ${this.instance.instanceId}`,
     });
     this.instance.instance.hibernationOptions = props.hibernationOptions;
-    this.monitoring = new MonitoringFacade(
-      this,
-      `${props.alarmNamePrefix}Monitoring`,
-      {
-        alarmFactoryDefaults: {
-          action: new StopAlarmActionStrategy(this.topic),
-          alarmNamePrefix: props.alarmNamePrefix,
-          actionsEnabled: true,
-        },
+    this.monitoring = new MonitoringFacade(this, `${props.alarmNamePrefix}Monitoring`, {
+      alarmFactoryDefaults: {
+        action: new StopAlarmActionStrategy(this.topic),
+        alarmNamePrefix: props.alarmNamePrefix,
+        actionsEnabled: true,
       },
-    ).monitorEC2Instances({
+    }).monitorEC2Instances({
       instanceIds: [this.instance.instanceId],
     });
     const alarmFactory = this.monitoring.createAlarmFactory(`InactivityAlarm`);
@@ -49,7 +42,7 @@ export class VscInstance extends Construct {
       [StopperEnvVar.InstanceId]: this.instance.instanceId,
     };
     this.stopper = new Function(this, "Stopper", {
-      runtime: Runtime.NODEJS_22_X,
+      runtime: Runtime.NODEJS_26_X,
       environment: stopperEnv,
       code: Code.fromAsset(props.lambdaProps.bundlePath),
       handler: "handler.handler",

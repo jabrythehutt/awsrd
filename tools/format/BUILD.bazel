@@ -1,27 +1,28 @@
-load("@aspect_rules_lint//format:defs.bzl", "format_multirun")
-load("@npm//:prettier/package_json.bzl", prettier = "bin")
+load("@npm//:oxfmt/package_json.bzl", oxfmt = "bin")
+load("@rules_lint//format:defs.bzl", "format_multirun")
 
-prettier.prettier_binary(
-    name = "prettier",
+oxfmt.oxfmt_binary(
+    name = "oxfmt",
     # Allow the binary to be run outside bazel
     env = {"BAZEL_BINDIR": "."},
-    fixed_args = [
-        # default log level is "log" which spams on success
-        # https://prettier.io/docs/en/cli.html#--log-level
-        # NB: prettier 2 names this loglevel, in prettier 3 it's renamed log-level, see
-        # https://prettier.io/blog/2023/07/05/3.0.0.html#cli-1
-        "--loglevel=warn",
-    ],
 )
 
 format_multirun(
     name = "format",
-    html = ":prettier",
-    javascript = ":prettier",
-    jsonnet = "@aspect_rules_lint//format:jsonnetfmt",
-    markdown = ":prettier",
-    shell = "@aspect_rules_lint//format:shfmt",
+    html = ":oxfmt",
+    html_check_args = ["--check"],
+    html_fix_args = ["--write"],
+    javascript = ":oxfmt",
+    javascript_check_args = ["--check"],
+    javascript_fix_args = ["--write"],
+    jsonnet = "@rules_lint//format:jsonnetfmt",
+    markdown = ":oxfmt",
+    markdown_check_args = ["--check"],
+    markdown_fix_args = ["--write"],
+    shell = "@rules_lint//format:shfmt",
     starlark = "@buildifier_prebuilt//:buildifier",
     visibility = ["//:__subpackages__"],
-    xml = ":prettier",
+    xml = ":oxfmt",
+    xml_check_args = ["--check"],
+    xml_fix_args = ["--write"],
 )

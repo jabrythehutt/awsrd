@@ -1,13 +1,5 @@
-import {
-  EC2Client,
-  DescribeInstanceStatusCommand,
-  InstanceStatus,
-} from "@aws-sdk/client-ec2";
-import {
-  DescribeInstanceInformationCommand,
-  PingStatus,
-  SSMClient,
-} from "@aws-sdk/client-ssm";
+import { EC2Client, DescribeInstanceStatusCommand, InstanceStatus } from "@aws-sdk/client-ec2";
+import { DescribeInstanceInformationCommand, PingStatus, SSMClient } from "@aws-sdk/client-ssm";
 import { AwsClientFactory } from "../aws-client";
 
 export class InstanceStateResolver {
@@ -43,9 +35,7 @@ export class InstanceStateResolver {
       (s) => s.InstanceId === instanceId,
     );
     if (!status) {
-      throw new Error(
-        `Couldn't find instance status for instance with ID: ${instanceId}`,
-      );
+      throw new Error(`Couldn't find instance status for instance with ID: ${instanceId}`);
     }
     return status;
   }

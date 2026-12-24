@@ -1,13 +1,14 @@
-load("@aspect_bazel_lib//lib:copy_to_bin.bzl", "copy_to_bin")
 load("@aspect_rules_js//js:defs.bzl", "js_library")
 load("@aspect_rules_js//npm:defs.bzl", "stamped_package_json")
 load("@aspect_rules_ts//ts:defs.bzl", "ts_config")
+load("@bazel_lib//lib:copy_to_bin.bzl", "copy_to_bin")
+load("@bazel_skylib//rules:native_binary.bzl", "native_binary")
 load("@npm//:defs.bzl", "npm_link_all_packages")
-load("@npm//:eslint/package_json.bzl", eslint_bin = "bin")
-load("@npm//:tsconfig-to-swcconfig/package_json.bzl", swcrc_bin = "bin")
 load("platforms.bzl", "platforms")
 
 package(default_visibility = ["//visibility:public"])
+
+exports_files([".shellcheckrc"])
 
 platforms()
 
@@ -56,18 +57,9 @@ copy_to_bin(
     ],
 )
 
-swcrc_bin.tsconfig_to_swcconfig(
-    name = "swcrc",
-    srcs = [
-        "tsconfig",
-    ],
-    outs = [
-        ".swcrc",
-    ],
-    args = [
-        "-o",
-        ".swcrc",
-    ],
+copy_to_bin(
+    name = "oxlint_config",
+    srcs = [".oxlintrc.json"],
 )
 
 alias(
@@ -75,13 +67,15 @@ alias(
     actual = "//tools/format",
 )
 
-js_library(
-    name = "eslint_config",
-    srcs = ["eslint.config.mjs"],
-    deps = [
-        ":node_modules/@eslint/js",
-        ":node_modules/typescript-eslint",
+native_binary(
+    name = "update_tools",
+    src = "@multitool//tools/multitool",
+    args = [
+        "--lockfile",
+        "$(location //tools:multitool.lock.json)",
+        "update",
+    ],
+    data = [
+        "//tools:multitool.lock.json",
     ],
 )
-
-eslint_bin.eslint_binary(name = "eslint")

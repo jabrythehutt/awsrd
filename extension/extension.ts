@@ -1,12 +1,8 @@
 import { ExtensionContext, commands, window } from "vscode";
 import { contributes } from "../package.json";
-import {
-  createCredentialStore,
-  AwsClientFactory,
-  AwsContextResolver,
-} from "../aws-client";
+import { createCredentialStore, AwsClientFactory, AwsContextResolver } from "../aws-client";
 import { combineLatest, map } from "rxjs";
-import { ProfileCommandProvider, ProfileStore } from "../profile";
+import { ProfileCommandProvider, ProfileStore } from "../aws-profile";
 import { RegionCommandProvider, RegionStore } from "../region";
 import { InstanceStarter, InstanceStateResolver, InstanceStore } from "../ec2";
 import { InstanceTreeProvider, toExplorerTitle } from "../explorer";
@@ -25,6 +21,7 @@ export async function activate(context: ExtensionContext) {
   const regionStore = new RegionStore();
   const credentials$ = createCredentialStore(profileStore.value);
   const serviceFactory = new AwsClientFactory(credentials$, regionStore.value);
+
   const stateResolver = new InstanceStateResolver(serviceFactory);
   const instanceStarter = new InstanceStarter(serviceFactory, stateResolver);
   const explorerView = explorerViews[0];
@@ -40,7 +37,7 @@ export async function activate(context: ExtensionContext) {
 
   const propsResolver = new InstancePropsResolver(serviceFactory);
   const deployer = new Deployer(propsResolver, {
-    bundlePath: resolve(__dirname, process.env.STOPPER_BUNDLE_PATH as string),
+    bundlePath: resolve(import.meta.dirname, process.env.STOPPER_BUNDLE_PATH as string),
   });
   const deleteCommandProvider = new DeleteCommandProvider(
     instanceStore,
@@ -55,14 +52,8 @@ export async function activate(context: ExtensionContext) {
     instanceStarter,
     awsContextResolver,
     {
-      proxyScriptPath: resolve(
-        __dirname,
-        process.env.PROXY_SCRIPT_PATH as string,
-      ),
-      sessionManagerPath: resolve(
-        __dirname,
-        process.env.SESSION_MANAGER_PATH as string,
-      ),
+      proxyScriptPath: resolve(import.meta.dirname, process.env.PROXY_SCRIPT_PATH as string),
+      sessionManagerPath: resolve(import.meta.dirname, process.env.SESSION_MANAGER_PATH as string),
     },
   );
   const createCommandProvider = new CreateCommandProvider(
@@ -70,6 +61,7 @@ export async function activate(context: ExtensionContext) {
     instanceStore,
     profileStore,
     awsContextResolver,
+    serviceFactory,
   );
   const regionCommandProvider = new RegionCommandProvider();
   const profileCommandProvider = new ProfileCommandProvider();
@@ -83,22 +75,13 @@ export async function activate(context: ExtensionContext) {
     selectRegion: regionCommandProvider,
     selectProfile: profileCommandProvider,
     refresh: refreshCommandProvider,
-    start: new InstanceStateCommandProvider(
-      CommandSuffix.Start,
-      instanceStore,
-      instanceStarter,
-    ),
-    stop: new InstanceStateCommandProvider(
-      CommandSuffix.Stop,
-      instanceStore,
-      instanceStarter,
-    ),
+    start: new InstanceStateCommandProvider(CommandSuffix.Start, instanceStore, instanceStarter),
+    stop: new InstanceStateCommandProvider(CommandSuffix.Stop, instanceStore, instanceStarter),
   };
 
   Object.entries(commandProviders).forEach(([commandSuffix, provider]) => {
-    commands.registerCommand(
-      CommandName[commandSuffix as CommandSuffix],
-      (arg1) => provider.execute(arg1),
+    commands.registerCommand(CommandName[commandSuffix as CommandSuffix], (arg1) =>
+      provider.execute(arg1),
     );
   });
 }

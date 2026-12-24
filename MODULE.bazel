@@ -1,8 +1,8 @@
-bazel_dep(name = "aspect_rules_js", version = "2.3.5")
-bazel_dep(name = "rules_nodejs", version = "6.3.4")
+bazel_dep(name = "aspect_rules_js", version = "3.6.1")
+bazel_dep(name = "rules_nodejs", version = "6.7.7")
 
 node = use_extension("@rules_nodejs//nodejs:extensions.bzl", "node", dev_dependency = True)
-node.toolchain(node_version = "22.14.0")
+node.toolchain(node_version = "24.24.0")
 
 npm = use_extension("@aspect_rules_js//npm:extensions.bzl", "npm", dev_dependency = True)
 npm.npm_translate_lock(
@@ -21,41 +21,28 @@ npm.npm_translate_lock(
 )
 use_repo(npm, "npm")
 
-bazel_dep(name = "rules_pkg", version = "1.1.0")
-
-pnpm = use_extension("@aspect_rules_js//npm:extensions.bzl", "pnpm")
-pnpm.pnpm(
-    name = "pnpm",
-    pnpm_version = "10.6.5",
-)
-
-# Allows developers to use the matching pnpm version, for example:
-# bazel run -- @pnpm --dir /home/runner/work/rules_js/rules_js install
+pnpm = use_extension("@aspect_rules_js//npm:extensions.bzl", "pnpm", dev_dependency = True)
 use_repo(pnpm, "pnpm")
 
-bazel_dep(name = "aspect_rules_ts", version = "3.5.1")
+bazel_dep(name = "aspect_rules_ts", version = "3.10.1")
 
-rules_ts_ext = use_extension(
-    "@aspect_rules_ts//ts:extensions.bzl",
-    "ext",
-    dev_dependency = True,
+typescript = use_extension("@aspect_rules_ts//ts:extensions.bzl", "typescript", dev_dependency = True)
+typescript.deps(
+    version_from = "//:package.json",
 )
-rules_ts_ext.deps(
-    ts_version_from = "//:package.json",
+use_repo(typescript, "npm_typescript")
+
+bazel_dep(name = "aspect_rules_esbuild", version = "0.27.1")
+bazel_dep(name = "bazel_lib", version = "3.9.0")
+bazel_dep(name = "rules_lint", version = "3.0.0")
+archive_override(
+    module_name = "rules_lint",
+    integrity = "sha256-Sgf7KfkqABo5CZ/HkzSj0UqnCZEeaeSWvaIDevNWjGk=",
+    strip_prefix = "rules_lint-3.0.0",
+    urls = [
+        "https://github.com/aspect-build/rules_lint/archive/refs/tags/v3.0.0.tar.gz",
+    ],
 )
-use_repo(rules_ts_ext, "npm_typescript")
-
-bazel_dep(name = "aspect_rules_esbuild", version = "0.21.0")
-
-esbuild = use_extension("@aspect_rules_esbuild//esbuild:extensions.bzl", "esbuild")
-esbuild.toolchain(
-    name = "esbuild",
-    esbuild_version = "0.23.0",
-)
-use_repo(esbuild, "esbuild_toolchains")
-
-bazel_dep(name = "aspect_bazel_lib", version = "2.14.0")
-bazel_dep(name = "aspect_rules_lint", version = "1.2.2")
 
 node_dev = use_extension(
     "@rules_nodejs//nodejs:extensions.bzl",
@@ -64,17 +51,26 @@ node_dev = use_extension(
 )
 use_repo(node_dev, "nodejs_toolchains")
 
-# bazel_dep(name = "aspect_rules_lint", version = "1.3.0")
+bazel_dep(name = "rules_python", version = "2.5.2")
 
-bazel_dep(name = "buildifier_prebuilt", version = "8.0.1", dev_dependency = True)
+python = use_extension(
+    "@rules_python//python/extensions:python.bzl",
+    "python",
+)
+python.toolchain(
+    is_default = True,
+    python_version = "3.14",
+)
+use_repo(python, "python_3_14")
 
-bazel_dep(name = "aspect_rules_swc", version = "2.0.1")
-bazel_dep(name = "bazel_skylib", version = "1.7.1")
-bazel_dep(name = "aspect_rules_jest", version = "0.22.0")
-bazel_dep(name = "rules_oci", version = "2.2.3")
-bazel_dep(name = "platforms", version = "0.0.10")
+bazel_dep(name = "buildifier_prebuilt", version = "10.3.0.2", dev_dependency = True)
 
-bazel_dep(name = "rules_multitool", version = "1.2.0", dev_dependency = True)
+bazel_dep(name = "bazel_skylib", version = "1.9.2")
+bazel_dep(name = "aspect_rules_jest", version = "0.26.0")
+bazel_dep(name = "rules_oci", version = "2.3.5")
+bazel_dep(name = "platforms", version = "1.1.0")
+
+bazel_dep(name = "rules_multitool", version = "1.11.1", dev_dependency = True)
 
 multitool = use_extension("@rules_multitool//multitool:extension.bzl", "multitool")
 multitool.hub(lockfile = "//tools:multitool.lock.json")
@@ -82,10 +78,39 @@ use_repo(multitool, "multitool")
 
 http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 
-http_archive(
-    name = "session_manager_repo",
-    build_file = "@//:BUILD_SESSION_MANAGER.bazel",
-    integrity = "sha256-V5W4A6xgqwWEWbN2bGMAzJWYDB9VNeGlSmYUZBhhHDk=",
-    strip_prefix = "session-manager-plugin-b2b0bcd769d1c0693f77047360748ed45b09a72b",
-    url = "https://github.com/aws/session-manager-plugin/archive/b2b0bcd769d1c0693f77047360748ed45b09a72b.tar.gz",
+bazel_dep(name = "rules_shell", version = "0.10.0")
+
+ssm_plugin = use_repo_rule(
+    "//tools/ssm:repositories.bzl",
+    "session_manager_plugin_repository",
+)
+
+SSM_VERSION = "1.2.936.0"
+
+ssm_plugin(
+    name = "ssm_linux_amd64",
+    platform = "linux_amd64",
+    sha256 = "f042771a760edf8397c05bcd163179b60016ef2c374cab8df3d9da91e5da6200",
+    version = SSM_VERSION,
+)
+
+ssm_plugin(
+    name = "ssm_linux_arm64",
+    platform = "linux_arm64",
+    sha256 = "487b4480f4f15855f2fe92c83688e727adabd8eba13b89b7e919318cb3c6ca35",
+    version = SSM_VERSION,
+)
+
+ssm_plugin(
+    name = "ssm_darwin_amd64",
+    platform = "darwin_amd64",
+    sha256 = "ab5d396fd7c4f8328745b1d61e94314406f14458d6465080ef5f7d92e3e74410",
+    version = SSM_VERSION,
+)
+
+ssm_plugin(
+    name = "ssm_darwin_arm64",
+    platform = "darwin_arm64",
+    sha256 = "cac947db1a29bff24a1f8a6c9e7de2b107b56c603499f7f0b33ef6d6fcd9a1e0",
+    version = SSM_VERSION,
 )

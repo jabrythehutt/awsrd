@@ -1,6 +1,5 @@
-load("@rules_pkg//:pkg.bzl", "pkg_zip")
 load("//:ts_project.bzl", "ts_project")
-load("//bundle:index.bzl", "cjs_bundle")
+load("//bundle:index.bzl", "esm_bundle")
 
 package(default_visibility = ["//visibility:public"])
 
@@ -18,7 +17,6 @@ ts_project(
         "//:node_modules/@aws-cdk/toolkit-lib",
         "//:node_modules/@aws-sdk/client-ec2",
         "//:node_modules/@types/aws-lambda",
-        "//:node_modules/@types/node",
         "//:node_modules/aws-cdk-lib",
         "//:node_modules/cdk-monitoring-constructs",
         "//:node_modules/constructs",
@@ -29,22 +27,25 @@ ts_project(
     ],
 )
 
-cjs_bundle(
+esm_bundle(
     name = "stop_handler",
     srcs = [
         "//:package",
     ],
     entry_point = "handler.js",
     external_libs = ["@aws-sdk/*"],
-    output = "handler.cjs",
+    output = "handler.mjs",
     deps = [
         lib_name,
     ],
 )
 
-pkg_zip(
+genrule(
     name = "stopper_bundle",
     srcs = [
         "stop_handler",
     ],
+    outs = ["stopper_bundle.zip"],
+    cmd = "$(location @bazel_tools//tools/zip:zipper) cC $@ $(SRCS)",
+    tools = ["@bazel_tools//tools/zip:zipper"],
 )
