@@ -8,7 +8,6 @@ import { Observable } from "rxjs";
 import {
   ConfigurationTarget,
   ExtensionContext,
-  ExtensionMode,
   ProgressLocation,
   Uri,
   commands,

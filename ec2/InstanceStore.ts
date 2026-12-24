@@ -40,7 +40,7 @@ export class InstanceStore {
 
     this.instanceIds = this.instances.pipe(
       map((instances) => instances.map(toInstanceId)),
-      map((instanceIds) => instanceIds.sort()),
+      map((instanceIds) => instanceIds.toSorted()),
       distinctUntilChanged(isEqual),
       shareLast(),
     );
