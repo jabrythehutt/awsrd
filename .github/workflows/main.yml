@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     if: "!contains(github.event.head_commit.message, 'skip CI')"
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
@@ -24,9 +24,9 @@ jobs:
           git config user.email \"djabry@gmail.com\"
           git config user.name \"Daniel Jabry\"
       - name: Bump version and push tag
-        uses: anothrNick/github-tag-action@1.61.0
+        uses: anothrNick/github-tag-action@1.75.0
         env:
           # Push back using a PAT so that the publish workflow is triggered
           # https://docs.github.com/en/actions/using-workflows/triggering-a-workflow
           GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
-          WITH_V: true
+          TAG_PREFIX: v
