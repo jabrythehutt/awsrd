@@ -1,10 +1,12 @@
 load("@aspect_rules_js//js:defs.bzl", "js_info_files", "js_run_binary")
 load("@bazel_lib//lib:copy_to_directory.bzl", "copy_to_directory")
 load("@bazel_lib//lib:directory_path.bzl", "directory_path")
+load("@bazel_lib//lib:transitions.bzl", "platform_transition_filegroup")
+load("@bazel_skylib//rules:common_settings.bzl", "string_flag")
 load("@npm//:@vscode/vsce/package_json.bzl", "bin")
 load("//:ts_project.bzl", "ts_project")
 load("//bundle:index.bzl", "esm_bundle")
-load("index.bzl", "to_package_args_choice")
+load("index.bzl", "archs", "oss", "to_package_args_choice")
 
 package(default_visibility = ["//visibility:public"])
 
@@ -118,6 +120,38 @@ bin.vsce(
     chdir = "$(rootpath dist)",
 )
 
+_RELEASE_PLATFORMS = [
+    "{}_{}".format(os, arch)
+    for os in oss.values()
+    for arch in archs.values()
+]
+
+string_flag(
+    name = "release_platform",
+    build_setting_default = "linux_arm64",
+    values = _RELEASE_PLATFORMS,
+    visibility = ["//visibility:public"],
+)
+
+[
+    config_setting(
+        name = platform,
+        flag_values = {
+            "//extension:release_platform": platform,
+        },
+    )
+    for platform in _RELEASE_PLATFORMS
+]
+
+platform_transition_filegroup(
+    name = "release_package",
+    srcs = [":vsc_package"],
+    target_platform = select({
+        ":" + platform: "//:" + platform + "_platform"
+        for platform in _RELEASE_PLATFORMS
+    }),
+)
+
 bin.vsce_binary(
     name = "publish",
     args = [
@@ -126,9 +160,9 @@ bin.vsce_binary(
         "--no-git-tag-version",
         "--no-update-package-json",
         "--packagePath",
-        "$(rootpath vsc_package)",
+        "$(rootpath :release_package)",
     ],
     data = [
-        "vsc_package",
+        ":release_package",
     ],
 )

@@ -54,3 +54,5 @@ build:lint --@rules_lint//lint:fail_on_violation
 build:lint --output_groups=+rules_lint_human
 
 common --@rules_python//python/config_settings:bootstrap_impl=script
+
+build --flag_alias=release_platform=//extension:release_platform
