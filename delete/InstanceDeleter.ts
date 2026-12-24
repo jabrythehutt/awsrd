@@ -3,7 +3,7 @@ import { AwsContextResolver } from "../aws-client";
 import { defaultRootVolumeSizeGb } from "../create";
 import { StackRequest } from "../deployer";
 import { InstanceStore } from "../ec2";
-import { ProfileStore } from "../profile";
+import { ProfileStore } from "../aws-profile";
 import { toPromise } from "../rxjs";
 import { defaultInstanceType } from "./defaultInstanceType";
 import { StackArg } from "../command";
@@ -17,17 +17,13 @@ export class InstanceDeleter {
 
   async resolveStackName(instanceId: string): Promise<string | undefined> {
     const instance = await this.instanceStore.describe(instanceId);
-    return instance?.Tags?.find(
-      (tag) => tag.Key === "aws:cloudformation:stack-name",
-    )?.Value;
+    return instance?.Tags?.find((tag) => tag.Key === "aws:cloudformation:stack-name")?.Value;
   }
 
   async toDeleteRequest(instanceId: string): Promise<StackRequest> {
     const stackName = await this.resolveStackName(instanceId);
     if (!stackName) {
-      throw new Error(
-        `No associated stack was found for instance: ${instanceId}`,
-      );
+      throw new Error(`No associated stack was found for instance: ${instanceId}`);
     }
     const props = this.toContext(stackName);
     const [profile, region, account] = await toPromise(

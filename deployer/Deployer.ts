@@ -19,7 +19,7 @@ export class Deployer {
   constructor(
     private propsResolver: InstancePropsResolver,
     private stopperProps: LambdaProps,
-  ) { }
+  ) {}
 
   destroy(request: StackRequest): Observable<IoMessage<unknown>> {
     return new Observable((subscriber) => {
@@ -63,10 +63,7 @@ export class Deployer {
   ): Promise<void> {
     try {
       const [cdk, cx] = await this.toAssemblySource(request, subscriber);
-      await cdk.bootstrap(
-        BootstrapEnvironments.fromCloudAssemblySource(cx),
-        {},
-      );
+      await cdk.bootstrap(BootstrapEnvironments.fromCloudAssemblySource(cx), {});
       await operation(cdk, cx);
       subscriber.complete();
     } catch (err) {

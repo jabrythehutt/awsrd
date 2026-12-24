@@ -1,6 +1,5 @@
 load("@aspect_rules_esbuild//esbuild:defs.bzl", "esbuild")
 
-
 def to_module_name(lib, prefix = "//:node_modules/"):
     return lib.replace(prefix, "")
 
@@ -9,7 +8,6 @@ def to_externals(external_libs):
     for l in external_libs:
         output.append(to_module_name(l))
     return output
-
 
 _FORMATS = {
     "cjs": struct(
@@ -45,7 +43,7 @@ def bundle(
         sourcemap = sourcemap,
         sources_content = sources_content,
         target = target,
-        **kwargs
+        **kwargs,
     )
 
 def cjs_bundle(name, **kwargs):

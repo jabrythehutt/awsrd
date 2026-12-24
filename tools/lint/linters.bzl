@@ -1,9 +1,14 @@
 load("@rules_lint//lint:lint_test.bzl", "lint_test")
-load("@rules_lint//lint:shellcheck.bzl", "lint_shellcheck_aspect")
+load("@rules_lint//lint:oxlint.bzl", "lint_oxlint_aspect")
 
-shellcheck = lint_shellcheck_aspect(
-    binary = Label("@rules_lint//lint:shellcheck_bin"),
-    config = Label("//:.shellcheckrc"),
+oxlint = lint_oxlint_aspect(
+    # JS plugins reserve a large arena per worker; small Linux CI hosts can fail
+    # that allocation. Limit this example until the upstream allocator is fixed:
+    # https://github.com/oxc-project/oxc/issues/20331
+    args = ["--threads=1"],
+    binary = Label("//tools/lint:oxlint"),
+    config = Label("//:oxlint_config"),
+    fix_binary = Label("//tools/lint:oxlint_for_fix"),
 )
 
-eslint_test = lint_test(aspect = shellcheck)
+oxlint_test = lint_test(aspect = oxlint)

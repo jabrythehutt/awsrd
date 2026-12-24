@@ -10,10 +10,7 @@
   },
   "customizations": {
     "vscode": {
-      "extensions": [
-        "BazelBuild.vscode-bazel",
-        "amazonwebservices.aws-toolkit-vscode"
-      ]
+      "extensions": ["BazelBuild.vscode-bazel", "amazonwebservices.aws-toolkit-vscode"]
     }
   },
   // Features to add to the dev container. More info: https://containers.dev/features.
@@ -24,7 +21,7 @@
 
   // Use 'postCreateCommand' to run commands after the container is created.
   "postCreateCommand": "",
-  "postStartCommand": ""
+  "postStartCommand": "git config core.hooksPath githooks"
   // Configure tool-specific properties.
   // "customizations": {},
 

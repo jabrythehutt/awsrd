@@ -1,7 +1,7 @@
 const buildConfig = {
   resolveExtensions: [".mjs", ".js"],
   define: {
-    'import.meta.url': 'import_meta_url',
+    "import.meta.url": "import_meta_url",
   },
   banner: {
     js: `

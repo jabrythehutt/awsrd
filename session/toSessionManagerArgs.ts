@@ -1,7 +1,4 @@
-import {
-  StartSessionCommandInput,
-  StartSessionResponse,
-} from "@aws-sdk/client-ssm";
+import { StartSessionCommandInput, StartSessionResponse } from "@aws-sdk/client-ssm";
 
 /**
  * Construct the session manager args based on https://github.com/aws/session-manager-plugin/blob/7b544e9f381d809fd7117747d4b78b244addcf1e/src/sessionmanagerplugin/session/session.go#L123

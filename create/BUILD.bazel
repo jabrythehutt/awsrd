@@ -18,10 +18,10 @@ ts_project(
         "//:node_modules/rxjs",
         "//:node_modules/validator",
         "//aws-client",
+        "//aws-profile",
         "//command",
         "//deployer",
         "//ec2",
-        "//profile",
         "//rxjs",
     ],
 )

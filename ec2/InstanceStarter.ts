@@ -1,8 +1,4 @@
-import {
-  EC2Client,
-  StartInstancesCommand,
-  InstanceStateName,
-} from "@aws-sdk/client-ec2";
+import { EC2Client, StartInstancesCommand, InstanceStateName } from "@aws-sdk/client-ec2";
 import { InstanceStateResolver } from "./InstanceStateResolver";
 import { AwsClientFactory } from "../aws-client";
 import { defaultPollPeriod } from "./defaultPollPeriod";
@@ -24,10 +20,7 @@ export class InstanceStarter {
     private pollPeriod: number = defaultPollPeriod,
   ) {}
 
-  async requestInstanceState(
-    instanceId: string,
-    targetState: InstanceStateName,
-  ): Promise<void> {
+  async requestInstanceState(instanceId: string, targetState: InstanceStateName): Promise<void> {
     const command = this.commands[targetState];
     if (!command) {
       throw new Error(`Can't request for EC2 instance to be ${targetState}`);
@@ -37,9 +30,7 @@ export class InstanceStarter {
     }
   }
 
-  async toCurrentState(
-    instanceId: string,
-  ): Promise<InstanceStateName | undefined> {
+  async toCurrentState(instanceId: string): Promise<InstanceStateName | undefined> {
     const instanceState = await this.stateResolver.describeInstance(instanceId);
     return instanceState.InstanceState?.Name as InstanceStateName;
   }

@@ -6,9 +6,9 @@ ts_project(
     name = package_name(),
     srcs = glob(["*.ts"]),
     deps = [
-        "//:node_modules/@aws-sdk/types",
         "//:node_modules/@aws-sdk/client-sts",
         "//:node_modules/@aws-sdk/credential-providers",
+        "//:node_modules/@aws-sdk/types",
         "//:node_modules/@smithy/core",
         "//:node_modules/rxjs",
         "//rxjs",

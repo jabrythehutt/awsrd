@@ -8,7 +8,7 @@ const buildConfig = {
       const __filename = import.meta.filename;
       const __dirname = import.meta.dirname;
     `,
-  }
+  },
 };
 
 export default buildConfig;

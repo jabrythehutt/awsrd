@@ -1,8 +1,4 @@
-import {
-  SSMClient,
-  StartSessionCommand,
-  StartSessionCommandInput,
-} from "@aws-sdk/client-ssm";
+import { SSMClient, StartSessionCommand, StartSessionCommandInput } from "@aws-sdk/client-ssm";
 import { ChildProcess, spawn } from "node:child_process";
 import { toSessionManagerArgs } from "./toSessionManagerArgs";
 import { AwsClientFactory } from "../aws-client";
@@ -25,11 +21,8 @@ export class SessionStarter {
         portNumber: [`${request.port}`],
       },
     };
-    const ssmClient =
-      await this.serviceFactory.createAwsClientPromise(SSMClient);
-    const response = await ssmClient.send(
-      new StartSessionCommand(startSessionParams),
-    );
+    const ssmClient = await this.serviceFactory.createAwsClientPromise(SSMClient);
+    const response = await ssmClient.send(new StartSessionCommand(startSessionParams));
 
     const profile = request.profile;
     const region = await ssmClient.config.region();

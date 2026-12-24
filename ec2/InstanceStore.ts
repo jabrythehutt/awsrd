@@ -1,8 +1,4 @@
-import {
-  EC2Client,
-  Instance,
-  paginateDescribeInstances,
-} from "@aws-sdk/client-ec2";
+import { EC2Client, Instance, paginateDescribeInstances } from "@aws-sdk/client-ec2";
 import {
   Observable,
   ReplaySubject,
@@ -31,11 +27,13 @@ export class InstanceStore {
   constructor(clientFactory: AwsClientFactory) {
     this.ec2Client = clientFactory.createAwsClient(EC2Client);
     this.instances = combineLatest([this.ec2Client, this.refreshSubject]).pipe(
-      switchMap(([client]) => from(paginateDescribeInstances(({client}), {})).pipe(
-        mergeMap(items => items.Reservations ?? []),
-        mergeMap(r => r.Instances ?? []),
-        toArray(),
-      )),
+      switchMap(([client]) =>
+        from(paginateDescribeInstances({ client }, {})).pipe(
+          mergeMap((items) => items.Reservations ?? []),
+          mergeMap((r) => r.Instances ?? []),
+          toArray(),
+        ),
+      ),
       shareLast(),
     );
     const toInstanceId = (instance: Instance) => instance.InstanceId as string;
@@ -44,22 +42,18 @@ export class InstanceStore {
       map((instances) => instances.map(toInstanceId)),
       map((instanceIds) => instanceIds.sort()),
       distinctUntilChanged(isEqual),
-      shareLast()
+      shareLast(),
     );
     this.changes = this.instances.pipe(
       map((instances) =>
-        instances.sort((i1, i2) =>
-          toInstanceId(i1).localeCompare(toInstanceId(i2)),
-        ),
+        instances.sort((i1, i2) => toInstanceId(i1).localeCompare(toInstanceId(i2))),
       ),
       pairwise(),
       filter(([previous, current]) =>
         isEqual(previous.map(toInstanceId), current.map(toInstanceId)),
       ),
       map(([previous, current]) =>
-        current.filter(
-          (instance, index) => !isEqual(instance, previous[index]),
-        ),
+        current.filter((instance, index) => !isEqual(instance, previous[index])),
       ),
       map((instances) => instances.map(toInstanceId)),
       filter((changes) => changes.length > 0),
@@ -76,5 +70,3 @@ export class InstanceStore {
     this.refreshSubject.next();
   }
 }
-
-

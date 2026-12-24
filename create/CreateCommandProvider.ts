@@ -5,7 +5,7 @@ import validator from "validator";
 import { InstanceStore, listAvailableInstanceTypes } from "../ec2";
 import { defaultRootVolumeSizeGb } from "./defaultRootVolumeSizeGb";
 import { Deployer } from "../deployer";
-import { ProfileStore } from "../profile";
+import { ProfileStore } from "../aws-profile";
 import { shareLast, toPromise } from "../rxjs";
 import { combineLatest, lastValueFrom, Observable, switchMap, tap } from "rxjs";
 import { AwsClientFactory, AwsContextResolver } from "../aws-client";
@@ -25,12 +25,12 @@ export class CreateCommandProvider implements CommandProvider {
     private instanceStore: InstanceStore,
     private profileStore: ProfileStore,
     private contextResolver: AwsContextResolver,
-    clientFactory: AwsClientFactory
+    clientFactory: AwsClientFactory,
   ) {
     this.instanceTypes$ = clientFactory.createAwsClient(EC2Client).pipe(
-      switchMap(client => listAvailableInstanceTypes(client)),
-      shareLast()
-    )
+      switchMap((client) => listAvailableInstanceTypes(client)),
+      shareLast(),
+    );
   }
 
   protected async requestImageId(): Promise<string | undefined> {
@@ -42,9 +42,12 @@ export class CreateCommandProvider implements CommandProvider {
 
   protected async requestInstanceType(): Promise<string | undefined> {
     const instanceTypes = await toPromise(this.instanceTypes$);
-    return window.showQuickPick(instanceTypes.map(i => i.InstanceType ?? ""), {
-      title: "Select an instance type",
-    });
+    return window.showQuickPick(
+      instanceTypes.map((i) => i.InstanceType ?? ""),
+      {
+        title: "Select an instance type",
+      },
+    );
   }
 
   protected async requestRootVolumeSize(): Promise<string | undefined> {
@@ -134,7 +137,7 @@ export class CreateCommandProvider implements CommandProvider {
           console.error(err);
           throw err;
         }
-        
+
         this.instanceStore.refresh();
       },
     );
