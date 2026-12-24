@@ -18,15 +18,11 @@ jobs:
           repository-cache: true
           external-cache: true
 
-      - name: Install Aspect CLI
-        run: |
-          curl -fsSL https://install.aspect.build | bash
-
       - name: Format
         run: bazel run //tools/format:format.check
 
       - name: Lint
-        run: aspect lint //...
+        run: bazel run //tools/lint:oxlint -- "$PWD"
 
       - name: Test
         run: bazel test //...

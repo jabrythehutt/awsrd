@@ -11,12 +11,12 @@ import {
   mergeMap,
   pairwise,
   switchMap,
-  tap,
   toArray,
 } from "rxjs";
 import { AwsClientFactory } from "../aws-client";
 import { shareLast, toPromise } from "../rxjs";
 import isEqual from "lodash/isEqual";
+import { toInstanceId } from "./toInstanceId";
 
 export class InstanceStore {
   public readonly changes: Observable<string[]>;
@@ -36,7 +36,6 @@ export class InstanceStore {
       ),
       shareLast(),
     );
-    const toInstanceId = (instance: Instance) => instance.InstanceId as string;
 
     this.instanceIds = this.instances.pipe(
       map((instances) => instances.map(toInstanceId)),
@@ -46,7 +45,7 @@ export class InstanceStore {
     );
     this.changes = this.instances.pipe(
       map((instances) =>
-        instances.sort((i1, i2) => toInstanceId(i1).localeCompare(toInstanceId(i2))),
+        instances.toSorted((i1, i2) => toInstanceId(i1).localeCompare(toInstanceId(i2))),
       ),
       pairwise(),
       filter(([previous, current]) =>

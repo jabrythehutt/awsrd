@@ -78,10 +78,11 @@ export class Deployer {
   }
 
   async toAssemply(request: StackRequest): Promise<ICloudAssembly> {
-    return (await this.createApp(request)).synth();
+    const [app] = await this.createApp(request);
+    return app.synth();
   }
 
-  async createApp(request: StackRequest): Promise<App> {
+  async createApp(request: StackRequest): Promise<[App, CfnOutput[]]> {
     const app = new App();
     const { region, account } = request;
     const stack = new Stack(app, request.props.stackName, {
@@ -98,9 +99,11 @@ export class Deployer {
       ...props,
       lambdaProps: this.stopperProps,
     });
-    new CfnOutput(stack, "InstanceIdOutput", {
-      value: ec2.instance.instanceId,
-    });
-    return app;
+    const outputs = [
+      new CfnOutput(stack, "InstanceIdOutput", {
+        value: ec2.instance.instanceId,
+      }),
+    ];
+    return [app, outputs];
   }
 }
